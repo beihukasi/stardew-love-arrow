@@ -377,6 +377,7 @@
       50% { transform: scale(1.16); }
     }
 
+<<<<<<< Updated upstream
     @keyframes boomPulse {
       from { transform: scale(0.96) rotate(-1deg); }
       to { transform: scale(1.05) rotate(1deg); }
@@ -387,6 +388,306 @@
       100% { transform: translateY(-28px); opacity: 0; }
     }
 
+=======
+    .portrait-frame {
+      width: 132px;
+      height: 132px;
+      background: #fff6e6;
+      border: 4px solid var(--wood-dark);
+      box-shadow:
+        inset 0 0 0 3px var(--wood-light),
+        inset 0 0 0 6px var(--wood-mid),
+        0 4px 0 rgba(56, 23, 5, 0.35);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      animation: portraitBob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes portraitBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .dialog-question {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.65);
+      letter-spacing: 2px;
+    }
+
+    .dialog-hint {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b44225;
+      margin-bottom: 14px;
+    }
+
+    .options-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .choice-slot {
+      position: relative;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-btn {
+      width: 100%;
+      min-height: 92px;
+      border: 4px solid var(--wood-dark);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px 6px;
+      transition: transform 0.12s ease;
+      position: relative;
+    }
+
+    .heart-btn:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .heart-btn.red-btn {
+      background: #ffe9ec;
+      box-shadow:
+        inset 0 0 0 3px #ffb3c1,
+        0 5px 0 var(--wood-dark);
+    }
+
+    .heart-btn.grey-btn {
+      background: #e9edf2;
+      box-shadow:
+        inset 0 0 0 3px #cbd5e1,
+        0 5px 0 var(--wood-dark);
+    }
+
+    .heart-btn canvas {
+      width: 48px;
+      height: 42px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+    }
+
+    .heart-btn .btn-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .slot-ghost {
+      width: 100%;
+      height: 92px;
+      border: 3px dashed rgba(117, 59, 22, 0.35);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(117, 59, 22, 0.65);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Runaway Grey Heart floating across the entire screen */
+    #runaway-heart {
+      position: absolute;
+      z-index: 60;
+      width: 118px;
+      min-height: 86px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #e9edf2;
+      border: 4px solid var(--wood-dark);
+      border-radius: 8px;
+      box-shadow:
+        inset 0 0 0 3px #cbd5e1,
+        0 6px 0 var(--wood-dark),
+        0 10px 18px rgba(0, 0, 0, 0.35);
+      padding: 8px;
+      cursor: pointer;
+      transition: left 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), top 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    #runaway-heart.active {
+      display: flex;
+    }
+
+    #runaway-heart.shaking {
+      animation: jitter 0.22s infinite;
+    }
+
+    @keyframes jitter {
+      0%, 100% { transform: rotate(-3deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.04); }
+    }
+
+    #runaway-heart canvas {
+      width: 48px;
+      height: 42px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+    }
+
+    .runaway-bubble {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #fff9ec;
+      border: 2px solid var(--wood-dark);
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink);
+      border-radius: 4px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    /* Endings: "BOOM！！" & "我也爱你呀 霄宝" */
+    .ending-card {
+      width: 100%;
+      max-width: 344px;
+      padding: 24px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ending-card.boom-card {
+      background: #f2c9a0;
+      box-shadow:
+        inset 0 0 0 3px #d96b27,
+        inset 0 0 0 6px #752b12,
+        inset 0 0 0 8px #e2a46c,
+        0 8px 0 rgba(25, 8, 2, 0.7);
+    }
+
+    .ending-card.love-card {
+      background: #ffe9d6;
+      box-shadow:
+        inset 0 0 0 3px var(--wood-light),
+        inset 0 0 0 6px var(--wood-mid),
+        inset 0 0 0 8px #ffc2d1,
+        0 8px 0 rgba(36, 15, 4, 0.6);
+    }
+
+    .ending-art-box {
+      width: 172px;
+      height: 172px;
+      border: 4px solid var(--wood-dark);
+      background: #fff6e6;
+      box-shadow: inset 0 0 0 4px var(--wood-light), 0 4px 0 rgba(0,0,0,0.25);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .boom-card .ending-art-box {
+      background: #3d211c;
+      box-shadow: inset 0 0 0 4px #b8441e, 0 4px 0 rgba(0,0,0,0.35);
+    }
+
+    .ending-art-box canvas {
+      width: 136px;
+      height: 136px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .kiss-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      animation: kissLean 1.2s ease-in-out infinite;
+    }
+
+    @keyframes kissLean {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+
+    .ending-title {
+      font-weight: 900;
+      margin: 2px 0 18px;
+      letter-spacing: 2px;
+    }
+
+    .boom-title {
+      font-size: 38px;
+      color: #b91c1c;
+      text-shadow: 3px 3px 0 #fde047, -2px -2px 0 #2a0a0a;
+      letter-spacing: 3px;
+    }
+
+    .love-title {
+      font-size: 27px;
+      color: #d81b60;
+      text-shadow: 2px 2px 0 #ffffff, 0 4px 0 rgba(216, 27, 96, 0.18);
+    }
+
+    .sdv-action-btn {
+      padding: 11px 24px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      background: #ffdf9a;
+      border: 4px solid var(--wood-dark);
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 3px #fff3cf, 0 4px 0 var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .sdv-action-btn:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 0 0 3px #fff3cf, 0 1px 0 var(--wood-dark);
+    }
+
+    /* Screen shake on boom */
+    .shake-screen {
+      animation: screenShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+>>>>>>> Stashed changes
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
       15% { transform: translate(-10px, 6px); }
@@ -435,11 +736,72 @@
     </div>
   </div>
 
+<<<<<<< Updated upstream
   <!-- BOOM！！炸弹页面 -->
   <div class="ending-screen" id="boomEnding">
     <canvas id="boomCanvas" width="220" height="180"></canvas>
     <div class="boom-title">BOOM！！</div>
     <button class="retry-btn" id="retryBtn">重新选择 ❤️</button>
+=======
+    <!-- Modal 1: "爱上我了吗" -->
+    <div id="choice-modal" class="modal-backdrop">
+      <div id="love-dialog" class="sdv-box">
+        <!-- Centered pixel portrait of the guy winking mischievously above the two options -->
+        <div class="portrait-frame">
+          <img class="portrait-img" src="assets/guy_wink.png" alt="调皮wink的像素头像" />
+        </div>
+
+        <div class="dialog-question">爱上我了吗</div>
+        <div id="dialog-hint" class="dialog-hint">请选择你的心动答案 ♥</div>
+
+        <div class="options-row">
+          <div class="choice-slot">
+            <button id="red-heart-btn" class="heart-btn red-btn" aria-label="红色爱心">
+              <canvas id="red-heart-canvas" width="15" height="13"></canvas>
+              <span class="btn-label">爱上啦</span>
+            </button>
+          </div>
+          <div id="grey-slot" class="choice-slot">
+            <button id="grey-heart-btn" class="heart-btn grey-btn" aria-label="灰色裂开爱心">
+              <canvas id="grey-heart-canvas" width="15" height="13"></canvas>
+              <span class="btn-label">才没有</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Runaway cracked grey heart button (moves across whole viewport when chased!) -->
+    <button id="runaway-heart" aria-label="跑掉的灰色裂开爱心">
+      <span id="runaway-bubble" class="runaway-bubble">点不到~</span>
+      <canvas id="runaway-heart-canvas" width="15" height="13"></canvas>
+      <span id="runaway-label" class="btn-label" style="font-size:12px;font-weight:900;color:#431d07;">才没有</span>
+    </button>
+
+    <!-- Modal 2: "BOOM！！" bomb ending -->
+    <div id="boom-modal" class="modal-backdrop">
+      <div class="sdv-box ending-card boom-card">
+        <div class="ending-art-box">
+          <canvas id="boom-canvas" width="32" height="32"></canvas>
+        </div>
+        <div class="ending-title boom-title">BOOM！！</div>
+        <button id="boom-retry-btn" class="sdv-action-btn">回到刚才重选</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: "我也爱你呀 霄宝" kissing ending -->
+    <div id="love-modal" class="modal-backdrop">
+      <div class="sdv-box ending-card love-card">
+        <div class="ending-art-box">
+          <img class="kiss-img" src="assets/guy_kiss.png" alt="像素男方嘟嘴亲亲" />
+        </div>
+        <div class="ending-title love-title">我也爱你呀 霄宝</div>
+        <button id="replay-btn" class="sdv-action-btn">再玩一次 ♥</button>
+      </div>
+    </div>
+
+    <div id="flash-overlay"></div>
+>>>>>>> Stashed changes
   </div>
 
   <script>
@@ -490,6 +852,7 @@
           notes.forEach((n, i) => playTone(n, 'triangle', 0.16, i * 0.11, null, 0.14));
         },
         boom() {
+<<<<<<< Updated upstream
           playTone(140, 'sawtooth', 0.55, 0, 32, 0.22);
           playTone(95, 'square', 0.6, 0.04, 24, 0.2);
         }
@@ -756,6 +1119,15 @@
         for (let c = 0; c < shape[r].length; c++) {
           if (shape[r][c] === '1') {
             ctx.fillRect(Math.round(cx + (c - 3) * s), Math.round(cy + (r - 3) * s), s, s);
+=======
+          const ctx = ensureAudio();
+          if (!ctx || !soundEnabled) return;
+          const bufferSize = ctx.sampleRate * 0.45;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.12));
+>>>>>>> Stashed changes
           }
         }
       }
@@ -860,8 +1232,13 @@
             size: 3,
             color: '#FF85B3'
           });
+<<<<<<< Updated upstream
+=======
+          playTone(900, 0.08, "sine", 0.08, 0.62, 1380);
+>>>>>>> Stashed changes
         }
 
+<<<<<<< Updated upstream
         // 命中女方触发心动动画
         if (arrowX + 12 * scale >= girlX + 8 * scale) {
           state = 'HIT';
@@ -937,6 +1314,170 @@
       const rect = noHeartBtn.getBoundingClientRect();
       const tips = ['诶？滑走了~ (1/3)', '还追呀！(2/3)'];
       showDodgeTip(rect.left, rect.top, tips[brokenHeartClicks - 1]);
+=======
+      // ============================================================
+      // 2. Pixel Icon Grids (Hearts & Bomb) + Loaded Banana PNG Sprites
+      // ============================================================
+      function drawPixelSprite(ctx, grid, palette, x, y, scale) {
+        const h = grid.length;
+        const w = grid[0].length;
+        for (let r = 0; r < h; r++) {
+          const row = grid[r];
+          for (let c = 0; c < w; c++) {
+            const ch = row[c];
+            if (ch === "." || ch === " ") continue;
+            const color = palette[ch];
+            if (!color) continue;
+            ctx.fillStyle = color;
+            ctx.fillRect(
+              Math.round(x + c * scale),
+              Math.round(y + r * scale),
+              Math.ceil(scale),
+              Math.ceil(scale)
+            );
+          }
+        }
+      }
+
+      const RED_HEART_GRID = [
+        "..oooo...oooo..",
+        ".orrrro.orrrro.",
+        "orwwrrrorrrrrro",
+        "orwrrrrrrrrrrro",
+        "orrrrrrrrrrrrro",
+        "orrrrrrrrrrrrro",
+        ".orrrrrrrrrrro.",
+        "..orrrrrrrrro..",
+        "...orrrrrrro...",
+        "....orrrrro....",
+        ".....orrro.....",
+        "......oro......",
+        ".......o.......",
+      ];
+      const RED_HEART_PAL = {
+        o: "#580c1c",
+        r: "#ef2b4d",
+        w: "#ffd1dc",
+      };
+
+      const GREY_HEART_CRACK_0 = [
+        "..oooo...oooo..",
+        ".oggggo.oggggo.",
+        "ogwwggooggggggo",
+        "ogwggggoggggggo",
+        "oggggggoggggggo",
+        "ogggggggogggggo",
+        ".ogggggogggggo.",
+        "..ogggogggggo..",
+        "...oggoggggo...",
+        "....ogogggo....",
+        ".....ogggo.....",
+        "......ogo......",
+        ".......o.......",
+      ];
+
+      const GREY_HEART_CRACK_1 = [
+        "..oooo...oooo..",
+        ".oggggo.oggggo.",
+        "ogwwggo.ogggggo",
+        "ogwggg...oggggo",
+        "ogggggo.ogggggo",
+        "oggggg..ogggggo",
+        ".oggggo.oggggo.",
+        "..oggg...gggo..",
+        "...oggo.oggo...",
+        "....og...go....",
+        ".....ogggo.....",
+        "......ogo......",
+        ".......o.......",
+      ];
+
+      const GREY_HEART_CRACK_2 = [
+        "..oooo...oooo..",
+        ".oggggo..ogggo.",
+        "ogwwggo..oggggo",
+        "ogwggo....ogggo",
+        "oggggo....ogggo",
+        "oggggo...oggggo",
+        ".oggg....ogggo.",
+        "..oggo...oggo..",
+        "...ogg...ggo...",
+        "....og...go....",
+        ".....o...o.....",
+        "......o.o......",
+        ".......o.......",
+      ];
+
+      const GREY_HEART_PAL = {
+        o: "#334155",
+        g: "#94a3b8",
+        w: "#cbd5e1",
+      };
+
+      const BOMB_GRID = [
+        "..........yyY.......",
+        ".........yYYyy......",
+        "........ff..y.......",
+        ".......f............",
+        "......ffff..........",
+        ".....oooooo.........",
+        "....oBBBBBBoo.......",
+        "...oBBwwwwBBBo......",
+        "..oBBwwBBBBBBo......",
+        "..oBBBBBBBBBBBo.....",
+        ".oBBBBBBBBBBBBBo....",
+        ".oBBBBrrBBBBBBBo....",
+        ".oBBBrYYrBBBBBBo....",
+        ".oBBBBrrBBBBBBBo....",
+        "..oBBBBBBBBBBBo.....",
+        "..oBBBBBBBBBBBo.....",
+        "...oBBBBBBBBBo......",
+        "....ooBBBBBoo.......",
+        "......ooooo.........",
+      ];
+      const BOMB_PAL = {
+        o: "#111827",
+        B: "#2d3142",
+        w: "#6b7280",
+        f: "#d97706",
+        y: "#f97316",
+        Y: "#fef08a",
+        r: "#ef4444",
+      };
+
+      function renderIconCanvas(canvasId, grid, pal, scale = 1) {
+        const c = document.getElementById(canvasId);
+        if (!c) return;
+        const cctx = c.getContext("2d");
+        cctx.imageSmoothingEnabled = false;
+        cctx.clearRect(0, 0, c.width, c.height);
+        drawPixelSprite(cctx, grid, pal, 0, 0, scale);
+      }
+
+      function initModalIcons() {
+        renderIconCanvas("red-heart-canvas", RED_HEART_GRID, RED_HEART_PAL, 1);
+        renderIconCanvas("grey-heart-canvas", GREY_HEART_CRACK_0, GREY_HEART_PAL, 1);
+        renderIconCanvas("runaway-heart-canvas", GREY_HEART_CRACK_0, GREY_HEART_PAL, 1);
+      }
+
+      // Load high-craft Banana pixel character sprites
+      const sprites = {};
+      function loadSprite(key, src) {
+        const img = new Image();
+        img.src = src;
+        sprites[key] = img;
+      }
+      loadSprite("girl", "assets/girl_body.png");
+      loadSprite("guyAim", "assets/guy_body_aim.png");
+      loadSprite("guyShot", "assets/guy_body_shot.png");
+
+      // ============================================================
+      // 3. Main World Canvas, Scene & Game State Machine
+      // ============================================================
+      const appEl = document.getElementById("app");
+      const canvas = document.getElementById("world-canvas");
+      const ctx = canvas.getContext("2d");
+>>>>>>> Stashed changes
 
       // 约束在手机安全视口内随机瞬移
       const pad = 24;
@@ -958,6 +1499,7 @@
       startCelebrationAnimation();
     });
 
+<<<<<<< Updated upstream
     // ==========================================
     // 5. 庆祝页面画布（双人贴贴 + 漫天粉红像素爱心）
     // ==========================================
@@ -1004,11 +1546,174 @@
         drawPixelHeartShape(cpCtx, 110, 16 + Math.sin(t * 0.12) * 3, 4, '#FF2A6D');
 
         celebRAF = requestAnimationFrame(loop);
+=======
+      let logicalW = 390;
+      let logicalH = 740;
+
+      function resizeWorld() {
+        const rect = appEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        logicalW = Math.max(300, Math.round(rect.width));
+        logicalH = Math.max(480, Math.round(rect.height));
+        canvas.width = Math.round(logicalW * dpr);
+        canvas.height = Math.round(logicalH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+      }
+      window.addEventListener("resize", resizeWorld);
+      resizeWorld();
+
+      // Game states: 'ready' | 'drawing' | 'flying' | 'throbbing' | 'choice' | 'boom' | 'kiss'
+      let gameState = "ready";
+      let stateTimer = 0;
+      let drawPower = 0;
+      let pointerDownAt = 0;
+      let loveMeter = 0;
+      let greyChaseCount = 0;
+      let lastDodgeAt = 0;
+
+      const arrow = {
+        active: false,
+        x: 0,
+        y: 0,
+        angle: 0,
+        t: 0,
+        duration: 0.68,
+        startX: 0,
+        startY: 0,
+        endX: 0,
+        endY: 0,
+      };
+
+      let particles = [];
+      let ambientFireflies = Array.from({ length: 18 }, (_, i) => ({
+        x: Math.random() * 480,
+        y: 120 + Math.random() * 420,
+        phase: i * 0.7,
+        speed: 0.5 + Math.random() * 0.7,
+      }));
+
+      function spawnParticles(x, y, count, kind = "heart") {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+          const speed = kind === "boom" ? 90 + Math.random() * 190 : 35 + Math.random() * 95;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (kind === "heart" ? 45 : 20),
+            life: 0,
+            maxLife: kind === "boom" ? 0.8 + Math.random() * 0.5 : 0.9 + Math.random() * 0.6,
+            kind,
+            size: kind === "heart" ? 2 : 4,
+            color:
+              kind === "boom"
+                ? ["#ef4444", "#f97316", "#facc15", "#ffffff"][i % 4]
+                : ["#ef2b4d", "#ff8fab", "#fde047", "#ffffff"][i % 4],
+          });
+        }
+      }
+
+      // Compute balanced sprite layout for mobile & desktop
+      function getPositions() {
+        const groundY = Math.round(logicalH * 0.69);
+        const charH = Math.round(Math.min(186, Math.max(145, logicalW * 0.44)));
+        const guyW = Math.round(charH * (201 / 240));
+        const girlW = Math.round(charH * (144 / 240));
+        const guyX = Math.round(logicalW * 0.06);
+        const girlX = Math.round(logicalW * 0.94 - girlW);
+        return { groundY, charH, guyW, girlW, guyX, girlX };
+      }
+
+      // ============================================================
+      // 4. Stardew Valley Scenic Background & Character Rendering
+      // ============================================================
+      function drawBackground(time) {
+        const { groundY } = getPositions();
+
+        const skyColors = ["#3b4c7a", "#5f5d8f", "#9e6b8e", "#da847c", "#f3ae77", "#fbd38d"];
+        const bandH = Math.ceil(groundY / skyColors.length);
+        for (let i = 0; i < skyColors.length; i++) {
+          ctx.fillStyle = skyColors[i];
+          ctx.fillRect(0, i * bandH, logicalW, bandH + 1);
+        }
+
+        const cloudOffset = (time * 10) % (logicalW + 120);
+        const clouds = [
+          { x: cloudOffset - 80, y: 76, w: 68, h: 16 },
+          { x: ((cloudOffset + 190) % (logicalW + 120)) - 80, y: 124, w: 54, h: 14 },
+        ];
+        clouds.forEach((c) => {
+          ctx.fillStyle = "rgba(255, 224, 189, 0.72)";
+          ctx.fillRect(Math.round(c.x), c.y, c.w, c.h);
+          ctx.fillRect(Math.round(c.x + 12), c.y - 8, c.w - 24, 8);
+        });
+
+        ctx.fillStyle = "#486b5f";
+        for (let x = 0; x < logicalW; x += 12) {
+          const hillH = 44 + Math.round(Math.sin(x * 0.018) * 16 + Math.cos(x * 0.03) * 8);
+          ctx.fillRect(x, groundY - hillH, 12, hillH);
+        }
+        ctx.fillStyle = "#2f5748";
+        for (let x = 0; x < logicalW; x += 10) {
+          const hillH = 26 + Math.round(Math.cos(x * 0.025 + 1) * 10);
+          ctx.fillRect(x, groundY - hillH, 10, hillH);
+        }
+
+        const fenceY = groundY - 24;
+        ctx.fillStyle = "#6c3a1a";
+        ctx.fillRect(0, fenceY + 6, logicalW, 4);
+        ctx.fillRect(0, fenceY + 14, logicalW, 4);
+        for (let x = 8; x < logicalW; x += 26) {
+          ctx.fillStyle = "#8a4d24";
+          ctx.fillRect(x, fenceY, 8, 26);
+          ctx.fillStyle = "#b06a38";
+          ctx.fillRect(x + 2, fenceY + 2, 4, 22);
+        }
+
+        ctx.fillStyle = "#5ea342";
+        ctx.fillRect(0, groundY, logicalW, logicalH - groundY);
+        ctx.fillStyle = "#4c8c33";
+        ctx.fillRect(0, groundY + 18, logicalW, logicalH - groundY - 18);
+
+        const pathY = groundY + 12;
+        ctx.fillStyle = "#d9a96c";
+        ctx.fillRect(20, pathY, logicalW - 40, 26);
+        ctx.fillStyle = "#c08c4e";
+        ctx.fillRect(28, pathY + 18, logicalW - 56, 8);
+
+        const flowerSpots = [
+          [0.08, 0.78, "#fde047"],
+          [0.24, 0.86, "#fb7185"],
+          [0.48, 0.84, "#ffffff"],
+          [0.64, 0.89, "#fde047"],
+          [0.82, 0.81, "#f472b6"],
+          [0.91, 0.87, "#ffffff"],
+        ];
+        flowerSpots.forEach(([fx, fy, col]) => {
+          const px = Math.round(fx * logicalW);
+          const py = Math.round(fy * logicalH);
+          ctx.fillStyle = "#2d6a22";
+          ctx.fillRect(px, py + 4, 4, 6);
+          ctx.fillStyle = col;
+          ctx.fillRect(px - 3, py, 10, 4);
+          ctx.fillRect(px, py - 3, 4, 10);
+        });
+
+        ambientFireflies.forEach((f) => {
+          const fx = (f.x + Math.sin(time * f.speed + f.phase) * 18 + logicalW) % logicalW;
+          const fy = f.y + Math.cos(time * f.speed * 1.2 + f.phase) * 10;
+          const alpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(time * 3 + f.phase));
+          ctx.fillStyle = `rgba(254, 240, 138, ${alpha.toFixed(2)})`;
+          ctx.fillRect(Math.round(fx), Math.round(fy), 4, 4);
+        });
+>>>>>>> Stashed changes
       }
       if (celebRAF) cancelAnimationFrame(celebRAF);
       loop();
     }
 
+<<<<<<< Updated upstream
     // ==========================================
     // 6. BOOM！！炸弹像素动画
     // ==========================================
@@ -1033,6 +1738,325 @@
       function loop() {
         bt++;
         bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+=======
+      function drawLoveArrow(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = "#4c2309";
+        ctx.fillRect(-18, -3, 24, 6);
+        ctx.fillStyle = "#f8e3c4";
+        ctx.fillRect(-16, -2, 22, 4);
+        ctx.fillStyle = "#ff8fab";
+        ctx.fillRect(-20, -5, 6, 3);
+        ctx.fillRect(-20, 2, 6, 3);
+        ctx.fillStyle = "#ef2b4d";
+        ctx.fillRect(4, -6, 7, 12);
+        ctx.fillRect(2, -4, 11, 8);
+        ctx.fillRect(12, -2, 4, 4);
+        ctx.fillStyle = "#ffd1dc";
+        ctx.fillRect(5, -4, 3, 2);
+        ctx.restore();
+      }
+
+      function drawThrobbingHeart(cx, cy, time) {
+        const beatCycle = (time * 2.2) % 1;
+        let pulse = 1;
+        if (beatCycle < 0.18) {
+          pulse = 1 + Math.sin((beatCycle / 0.18) * Math.PI) * 0.32;
+        } else if (beatCycle > 0.25 && beatCycle < 0.42) {
+          pulse = 1 + Math.sin(((beatCycle - 0.25) / 0.17) * Math.PI) * 0.22;
+        }
+
+        const ringR = 16 + ((time * 2.2) % 1) * 34;
+        const ringAlpha = Math.max(0, 1 - ((time * 2.2) % 1));
+        ctx.strokeStyle = `rgba(239, 43, 77, ${ringAlpha.toFixed(2)})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const scale = Math.round(3 * pulse * 10) / 10;
+        const hw = 15 * scale;
+        const hh = 13 * scale;
+        drawPixelSprite(ctx, RED_HEART_GRID, RED_HEART_PAL, cx - hw / 2, cy - hh / 2, scale);
+
+        ctx.fillStyle = "#fff5f7";
+        ctx.strokeStyle = "#580c1c";
+        ctx.lineWidth = 4;
+        ctx.font = "900 15px monospace";
+        ctx.textAlign = "center";
+        const textY = cy - hh / 2 - 12 - Math.abs(Math.sin(time * 9)) * 4;
+        ctx.strokeText("咚咚咚 ♥", cx, textY);
+        ctx.fillText("咚咚咚 ♥", cx, textY);
+      }
+
+      function drawParticles(dt) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            particles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += (p.kind === "boom" ? 260 : 85) * dt;
+
+          const alpha = 1 - p.life / p.maxLife;
+          ctx.globalAlpha = Math.max(0, alpha);
+          if (p.kind === "heart") {
+            drawPixelSprite(
+              ctx,
+              [
+                ".oo.oo.",
+                "orrorro",
+                "orrrrro",
+                ".orrro.",
+                "..oro..",
+                "...o...",
+              ],
+              { o: "#580c1c", r: p.color },
+              p.x,
+              p.y,
+              2
+            );
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // ============================================================
+      // 5. Interaction Handlers (Bow Shot, Choice, Runaway Heart, Endings)
+      // ============================================================
+      function updateMeter(pct) {
+        loveMeter = pct;
+        loveFill.style.width = `${pct}%`;
+      }
+
+      function fireArrow() {
+        if (gameState !== "drawing" && gameState !== "ready") return;
+        const { groundY, charH, guyW, girlW, guyX, girlX } = getPositions();
+        const startX = guyX + Math.round(guyW * 0.85);
+        const startY = groundY - Math.round(charH * 0.54);
+        const endX = girlX + Math.round(girlW * 0.45);
+        const endY = groundY - Math.round(charH * 0.42);
+
+        arrow.active = true;
+        arrow.t = 0;
+        arrow.duration = 0.68;
+        arrow.startX = startX;
+        arrow.startY = startY;
+        arrow.endX = endX;
+        arrow.endY = endY;
+        arrow.x = startX;
+        arrow.y = startY;
+
+        gameState = "flying";
+        stateTimer = 0;
+        promptBanner.classList.add("hidden");
+        SFX.shoot();
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        ensureAudio();
+        if (gameState !== "ready") return;
+        e.preventDefault();
+        gameState = "drawing";
+        stateTimer = 0;
+        drawPower = 0.25;
+        pointerDownAt = performance.now();
+        SFX.draw();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (gameState !== "drawing") return;
+        const elapsed = performance.now() - pointerDownAt;
+        if (elapsed < 220) {
+          setTimeout(() => {
+            if (gameState === "drawing") fireArrow();
+          }, 220 - elapsed);
+        } else {
+          fireArrow();
+        }
+      });
+
+      soundBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+        if (soundEnabled) ensureAudio();
+      });
+
+      function openChoiceDialog() {
+        gameState = "choice";
+        greyChaseCount = 0;
+        dialogHint.textContent = "请选择你的心动答案 ♥";
+        resetRunawayHeartToSlot();
+        choiceModal.classList.add("active");
+        SFX.popup();
+      }
+
+      function resetRunawayHeartToSlot() {
+        runawayHeart.classList.remove("active", "shaking");
+        greyHeartBtn.style.display = "flex";
+        const existingGhost = greySlot.querySelector(".slot-ghost");
+        if (existingGhost) existingGhost.remove();
+        renderIconCanvas("grey-heart-canvas", GREY_HEART_CRACK_0, GREY_HEART_PAL, 1);
+        renderIconCanvas("runaway-heart-canvas", GREY_HEART_CRACK_0, GREY_HEART_PAL, 1);
+      }
+
+      function handleGreyHeartTap(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        ensureAudio();
+        const now = performance.now();
+        if (now - lastDodgeAt < 220) return;
+        lastDodgeAt = now;
+
+        greyChaseCount += 1;
+
+        if (greyChaseCount === 1) {
+          greyHeartBtn.style.display = "none";
+          if (!greySlot.querySelector(".slot-ghost")) {
+            const ghost = document.createElement("div");
+            ghost.className = "slot-ghost";
+            ghost.textContent = "溜走啦~";
+            greySlot.appendChild(ghost);
+          }
+
+          const appRect = appEl.getBoundingClientRect();
+          const slotRect = greySlot.getBoundingClientRect();
+          runawayHeart.style.left = `${Math.round(slotRect.left - appRect.left)}px`;
+          runawayHeart.style.top = `${Math.round(slotRect.top - appRect.top)}px`;
+          runawayHeart.classList.add("active");
+
+          renderIconCanvas("runaway-heart-canvas", GREY_HEART_CRACK_1, GREY_HEART_PAL, 1);
+          runawayBubble.textContent = "略略略~ 点不到!";
+          dialogHint.textContent = "咦？灰色爱心长腿跑掉啦！";
+          SFX.dodge(1);
+
+          requestAnimationFrame(() => moveRunawayHeartRandomly());
+        } else if (greyChaseCount === 2) {
+          renderIconCanvas("runaway-heart-canvas", GREY_HEART_CRACK_2, GREY_HEART_PAL, 1);
+          runawayHeart.classList.add("shaking");
+          runawayBubble.textContent = "还追?! 要炸啦!!";
+          dialogHint.textContent = "快裂成两半了！(2/3)";
+          SFX.dodge(2);
+          moveRunawayHeartRandomly();
+        } else if (greyChaseCount >= 3) {
+          triggerBoomEnding();
+        }
+      }
+
+      function moveRunawayHeartRandomly() {
+        const w = appEl.clientWidth;
+        const h = appEl.clientHeight;
+        const btnW = 118;
+        const btnH = 88;
+        const padX = 16;
+        const minY = 64;
+        const maxY = h - btnH - 22;
+
+        const curLeft = parseFloat(runawayHeart.style.left) || w / 2;
+        const curTop = parseFloat(runawayHeart.style.top) || h / 2;
+        const redRect = redHeartBtn.getBoundingClientRect();
+        const appRect = appEl.getBoundingClientRect();
+        const redBox = {
+          left: redRect.left - appRect.left - 18,
+          right: redRect.right - appRect.left + 18,
+          top: redRect.top - appRect.top - 18,
+          bottom: redRect.bottom - appRect.top + 18,
+        };
+
+        let nextX = padX;
+        let nextY = minY;
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const candX = padX + Math.random() * Math.max(20, w - btnW - padX * 2);
+          const candY = minY + Math.random() * Math.max(20, maxY - minY);
+          const dist = Math.hypot(candX - curLeft, candY - curTop);
+          const overlapsRed =
+            candX < redBox.right &&
+            candX + btnW > redBox.left &&
+            candY < redBox.bottom &&
+            candY + btnH > redBox.top;
+          if (dist > 110 && !overlapsRed) {
+            nextX = candX;
+            nextY = candY;
+            break;
+          }
+          nextX = candX;
+          nextY = candY;
+        }
+
+        runawayHeart.style.left = `${Math.round(nextX)}px`;
+        runawayHeart.style.top = `${Math.round(nextY)}px`;
+      }
+
+      greyHeartBtn.addEventListener("pointerdown", handleGreyHeartTap);
+      runawayHeart.addEventListener("pointerdown", handleGreyHeartTap);
+
+      let boomAnimId = null;
+      function triggerBoomEnding() {
+        gameState = "boom";
+        SFX.boom();
+        choiceModal.classList.remove("active");
+        runawayHeart.classList.remove("active", "shaking");
+
+        appEl.classList.remove("shake-screen");
+        void appEl.offsetWidth;
+        appEl.classList.add("shake-screen");
+
+        flashOverlay.style.opacity = "0.85";
+        setTimeout(() => { flashOverlay.style.opacity = "0"; }, 180);
+
+        spawnParticles(logicalW / 2, logicalH / 2, 42, "boom");
+        boomModal.classList.add("active");
+        startBoomArtAnimation();
+      }
+
+      function startBoomArtAnimation() {
+        if (boomAnimId) cancelAnimationFrame(boomAnimId);
+        const bc = document.getElementById("boom-canvas");
+        const bctx = bc.getContext("2d");
+        bctx.imageSmoothingEnabled = false;
+        const start = performance.now();
+
+        function loop(now) {
+          if (gameState !== "boom") return;
+          const t = (now - start) / 1000;
+          bctx.clearRect(0, 0, 32, 32);
+
+          const burstCols = ["#ef4444", "#f97316", "#fde047"];
+          for (let i = 0; i < 8; i++) {
+            const ang = (Math.PI * 2 * i) / 8 + t * 1.4;
+            const r = 10 + ((t * 14 + i * 2) % 7);
+            bctx.fillStyle = burstCols[i % 3];
+            bctx.fillRect(Math.round(16 + Math.cos(ang) * r), Math.round(17 + Math.sin(ang) * r), 2, 2);
+          }
+
+          const jitterX = Math.round(Math.sin(t * 28) * 1);
+          const jitterY = Math.round(Math.cos(t * 24) * 1);
+          drawPixelSprite(bctx, BOMB_GRID, BOMB_PAL, 6 + jitterX, 6 + jitterY, 1);
+
+          boomAnimId = requestAnimationFrame(loop);
+        }
+        boomAnimId = requestAnimationFrame(loop);
+      }
+
+      boomRetryBtn.addEventListener("click", () => {
+        ensureAudio();
+        boomModal.classList.remove("active");
+        openChoiceDialog();
+      });
+
+      redHeartBtn.addEventListener("click", () => {
+        ensureAudio();
+        triggerLoveEnding();
+      });
+>>>>>>> Stashed changes
 
         // 像素爆炸云团
         const rPulse = Math.sin(bt * 0.18) * 4;
@@ -1053,6 +2077,7 @@
           }
         });
 
+<<<<<<< Updated upstream
         // 飞散火花像素
         sparks.forEach((sp) => {
           sp.x += sp.vx;
@@ -1066,11 +2091,16 @@
         });
 
         boomRAF = requestAnimationFrame(loop);
+=======
+        spawnParticles(logicalW / 2, logicalH * 0.45, 36, "heart");
+        loveModal.classList.add("active");
+>>>>>>> Stashed changes
       }
       if (boomRAF) cancelAnimationFrame(boomRAF);
       loop();
     }
 
+<<<<<<< Updated upstream
     // ==========================================
     // 7. 重置状态
     // ==========================================
@@ -1098,6 +2128,158 @@
 
     retryBtn.addEventListener('click', resetGame);
     cornerReplayBtn.addEventListener('click', resetGame);
+=======
+      replayBtn.addEventListener("click", () => {
+        ensureAudio();
+        loveModal.classList.remove("active");
+        boomModal.classList.remove("active");
+        choiceModal.classList.remove("active");
+        resetRunawayHeartToSlot();
+        updateMeter(0);
+        particles = [];
+        arrow.active = false;
+        drawPower = 0;
+        gameState = "ready";
+        stateTimer = 0;
+        promptBanner.classList.remove("hidden");
+      });
+
+      // ============================================================
+      // 6. Main Render & Animation Loop
+      // ============================================================
+      let lastTs = performance.now();
+      let heartbeatPlayedCount = 0;
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        const time = now / 1000;
+        stateTimer += dt;
+
+        if (gameState === "drawing") {
+          drawPower = Math.min(1, drawPower + dt * 1.6);
+        }
+
+        if (gameState === "flying" && arrow.active) {
+          arrow.t += dt;
+          const p = Math.min(1, arrow.t / arrow.duration);
+          const prevX = arrow.x;
+          const prevY = arrow.y;
+          arrow.x = arrow.startX + (arrow.endX - arrow.startX) * p;
+          const arcLift = Math.sin(p * Math.PI) * 76;
+          arrow.y = arrow.startY + (arrow.endY - arrow.startY) * p - arcLift;
+          arrow.angle = Math.atan2(arrow.y - prevY, arrow.x - prevX);
+
+          if (Math.random() < 0.72) {
+            particles.push({
+              x: arrow.x - 6,
+              y: arrow.y,
+              vx: -25 + (Math.random() - 0.5) * 20,
+              vy: -10 + (Math.random() - 0.5) * 20,
+              life: 0,
+              maxLife: 0.35,
+              kind: "spark",
+              size: 3,
+              color: Math.random() < 0.5 ? "#ff8fab" : "#fde047",
+            });
+          }
+
+          if (p >= 1) {
+            arrow.active = false;
+            gameState = "throbbing";
+            stateTimer = 0;
+            heartbeatPlayedCount = 0;
+            updateMeter(100);
+            SFX.hit();
+            spawnParticles(arrow.endX, arrow.endY, 26, "heart");
+          }
+        }
+
+        if (gameState === "throbbing") {
+          if (stateTimer > 0.35 && heartbeatPlayedCount === 0) {
+            SFX.heartbeat();
+            heartbeatPlayedCount = 1;
+          } else if (stateTimer > 0.95 && heartbeatPlayedCount === 1) {
+            SFX.heartbeat();
+            heartbeatPlayedCount = 2;
+          } else if (stateTimer > 1.55 && heartbeatPlayedCount === 2) {
+            SFX.heartbeat();
+            heartbeatPlayedCount = 3;
+          }
+          if (stateTimer >= 2.25) {
+            openChoiceDialog();
+          }
+        }
+
+        ctx.clearRect(0, 0, logicalW, logicalH);
+        drawBackground(time);
+
+        const { groundY, charH, guyW, girlW, guyX, girlX } = getPositions();
+
+        // Ground shadows
+        ctx.fillStyle = "rgba(31, 56, 22, 0.38)";
+        ctx.fillRect(guyX + 18, groundY - 4, guyW - 36, 9);
+        ctx.fillRect(girlX + 14, groundY - 4, girlW - 28, 9);
+
+        // Guy sprite (Banana pixel art)
+        const guyBob = Math.round(Math.sin(time * 3.2) * 2);
+        const guyRecoil = gameState === "drawing" ? -Math.round(drawPower * 4) : 0;
+        const guyImg = gameState === "ready" || gameState === "drawing" ? sprites.guyAim : sprites.guyShot;
+        if (guyImg && guyImg.complete && guyImg.naturalWidth > 0) {
+          ctx.drawImage(guyImg, guyX + guyRecoil, groundY - charH + guyBob, guyW, charH);
+        }
+
+        // Glow charge on bow arrow tip while drawing
+        if (gameState === "drawing") {
+          const tipX = guyX + guyRecoil + Math.round(guyW * 0.90);
+          const tipY = groundY - Math.round(charH * 0.54) + guyBob;
+          ctx.fillStyle = `rgba(255, 143, 171, ${(0.35 + drawPower * 0.45).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, 8 + drawPower * 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Girl sprite (Banana pixel art)
+        const isInLove = gameState !== "ready" && gameState !== "drawing" && gameState !== "flying";
+        const girlBob = isInLove
+          ? -Math.abs(Math.round(Math.sin(time * 7) * 8))
+          : Math.round(Math.cos(time * 3) * 2);
+        if (sprites.girl && sprites.girl.complete && sprites.girl.naturalWidth > 0) {
+          ctx.drawImage(sprites.girl, girlX, groundY - charH + girlBob, girlW, charH);
+        }
+
+        // Extra rosy blush & love sparkles around girl when infatuated
+        if (isInLove) {
+          const blushY = groundY - Math.round(charH * 0.54) + girlBob;
+          ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+          ctx.fillRect(girlX + Math.round(girlW * 0.24), blushY, 10, 5);
+          ctx.fillRect(girlX + Math.round(girlW * 0.62), blushY, 10, 5);
+        }
+
+        if (arrow.active) {
+          drawLoveArrow(arrow.x, arrow.y, arrow.angle);
+        }
+
+        if (gameState === "throbbing") {
+          const heartCx = girlX + Math.round(girlW * 0.48);
+          const heartCy = groundY - charH - 18 + girlBob;
+          drawThrobbingHeart(heartCx, heartCy, time);
+        }
+
+        if (gameState === "choice" || gameState === "kiss") {
+          const floatY = groundY - charH - 22 + Math.sin(time * 4) * 4;
+          drawPixelSprite(ctx, RED_HEART_GRID, RED_HEART_PAL, girlX + girlW / 2 - 11, floatY, 1.5);
+        }
+
+        drawParticles(dt);
+
+        requestAnimationFrame(tick);
+      }
+
+      initModalIcons();
+      requestAnimationFrame(tick);
+    })();
+>>>>>>> Stashed changes
   </script>
 </body>
 </html>
