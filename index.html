@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>星露谷心动日记</title>
+  <title>星露谷心动日记 ♥</title>
   <style>
+    /* ==========================================================================
+       GLOBAL RESET & PIXEL RENDERING FOUNDATION
+       ========================================================================== */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,1087 +20,1831 @@
     html, body {
       width: 100%;
       height: 100%;
-      height: 100dvh;
       overflow: hidden;
-      background-color: #F9F3E6;
-      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-      color: #4A2E1B;
-    }
-
-    #app {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      background: radial-gradient(circle at 50% 42%, #FFFBF2 0%, #F9F3E6 65%, #F1E5CE 100%);
-      overflow: hidden;
-      padding: env(safe-area-inset-top, 14px) 16px env(safe-area-inset-bottom, 20px);
-    }
-
-    /* 星露谷木框标题栏 */
-    .stardew-header {
-      margin-top: 10px;
-      padding: 10px 22px;
-      background: #FFF7E4;
-      border: 4px solid #7C4722;
-      box-shadow:
-        inset 0 0 0 3px #D89B56,
-        0 4px 0 #4A2E1B;
-      border-radius: 6px;
-      text-align: center;
-      z-index: 10;
-    }
-
-    .stardew-header h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #5C3114;
-      text-shadow: 1px 1px 0 #F3D6A4;
-    }
-
-    /* 主舞台画布 */
-    .stage-wrap {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    canvas#gameCanvas {
-      width: 100%;
-      height: 100%;
-      max-height: 440px;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      background-color: #262e49;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace, sans-serif;
       touch-action: manipulation;
     }
 
-    /* 底部操作提示与按钮 */
-    .controls-area {
-      width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      z-index: 10;
-    }
-
-    .hint-pill {
-      font-size: 13px;
-      font-weight: 600;
-      color: #7C4722;
-      background: rgba(255, 247, 228, 0.9);
-      border: 2px solid #C88A4B;
-      padding: 5px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-    }
-
-    .stardew-btn {
-      appearance: none;
-      border: 4px solid #5C3114;
-      background: linear-gradient(180deg, #FF94B8 0%, #FF6296 100%);
-      box-shadow:
-        inset 0 3px 0 #FFC2D6,
-        inset 0 -3px 0 #D93B70,
-        0 4px 0 #4A2E1B;
-      color: #FFFFFF;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      padding: 13px 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-shadow: 0 2px 0 #B82958;
-      transition: transform 0.08s ease;
-    }
-
-    .stardew-btn:active {
-      transform: translateY(3px);
-      box-shadow:
-        inset 0 2px 0 #FFC2D6,
-        0 1px 0 #4A2E1B;
-    }
-
-    /* 弹窗遮罩 */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(52, 31, 16, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 20px;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .stardew-dialog {
-      width: 100%;
-      max-width: 330px;
-      background: #FFF6E0;
-      border: 5px solid #6E3B18;
-      box-shadow:
-        inset 0 0 0 4px #E0A35C,
-        0 10px 25px rgba(42, 22, 9, 0.45);
-      border-radius: 10px;
-      padding: 26px 20px 24px;
-      text-align: center;
+    #game-wrapper {
       position: relative;
-      animation: popUp 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
-
-    .dialog-heart-icon {
-      font-size: 36px;
-      line-height: 1;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: pulse 1.1s infinite ease-in-out;
-    }
-
-    .dialog-title {
-      font-size: 23px;
-      font-weight: 900;
-      color: #4A2E1B;
-      margin-bottom: 22px;
-      letter-spacing: 1px;
-    }
-
-    .choice-row {
+      width: 100%;
+      height: 100dvh;
+      max-width: 100vw;
+      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      min-height: 54px;
-    }
-
-    .choice-btn {
-      border: 3px solid #4A2E1B;
-      border-radius: 8px;
-      padding: 11px 20px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease;
-      white-space: nowrap;
-    }
-
-    .choice-btn.love {
-      background: linear-gradient(180deg, #FF6B8B 0%, #E63956 100%);
-      color: #FFF;
-      box-shadow: inset 0 2px 0 #FFA8BA, 0 4px 0 #4A2E1B;
-      text-shadow: 0 1px 0 #9E1B32;
-    }
-
-    .choice-btn.love:active {
-      transform: translateY(2px);
-    }
-
-    .choice-btn.broken {
-      background: linear-gradient(180deg, #B8BCC4 0%, #8A909B 100%);
-      color: #2E3238;
-      box-shadow: inset 0 2px 0 #DCE0E6, 0 4px 0 #4A2E1B;
-      z-index: 60;
-    }
-
-    .dodge-tip {
-      position: fixed;
-      pointer-events: none;
-      background: #4A2E1B;
-      color: #FFF6E0;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 6px;
-      z-index: 70;
-      animation: floatUpFade 0.85s ease forwards;
-    }
-
-    /* 结局页面通用 */
-    .ending-screen {
-      position: fixed;
-      inset: 0;
-      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 100;
-      padding: 24px;
-      text-align: center;
     }
 
-    .ending-screen.active {
-      display: flex;
-    }
-
-    /* 庆祝页面：我也爱你呀 霄宝（无下方多余文字） */
-    #loveEnding {
-      background: radial-gradient(circle at 50% 45%, #FFF5F8 0%, #FFE2EC 55%, #FFD0E0 100%);
-      overflow: hidden;
-    }
-
-    #celebrationCanvas {
+    canvas#scene {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      image-rendering: pixelated;
-    }
-
-    .love-card {
-      position: relative;
-      z-index: 5;
-      background: rgba(255, 251, 245, 0.94);
-      border: 5px solid #7C4722;
-      box-shadow:
-        inset 0 0 0 4px #F2B5C8,
-        0 10px 28px rgba(184, 41, 88, 0.25);
-      border-radius: 14px;
-      padding: 28px 26px 30px;
-      max-width: 340px;
-      width: 100%;
-      animation: popUp 0.4s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
-
-    #coupleHappyCanvas {
-      width: 220px;
-      height: 140px;
-      margin: 0 auto 12px;
       display: block;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
 
-    .love-main-text {
-      font-size: 27px;
-      font-weight: 900;
-      color: #D92B64;
-      letter-spacing: 2px;
-      text-shadow: 2px 2px 0 #FFD6E4;
-      line-height: 1.35;
+    /* ==========================================================================
+       STARDEW VALLEY PARCHMENT & WOODEN PIXEL UI COMPONENTS
+       ========================================================================== */
+    .sdv-box {
+      background: #fce4c8;
+      border: 4px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 3px #e07020,
+        inset 0 0 0 6px #b84a14,
+        0 6px 0 rgba(30, 15, 8, 0.45);
+      border-radius: 6px;
+      position: relative;
+      color: #4a2511;
     }
 
-    .corner-replay {
-      position: fixed;
-      top: calc(env(safe-area-inset-top, 12px) + 10px);
-      right: 14px;
+    /* Corner Rivets on Stardew Dialogs */
+    .sdv-dialog::before,
+    .sdv-dialog::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      background: #f6c25b;
+      border: 2px solid #4a2511;
+      z-index: 2;
+    }
+    .sdv-dialog::before { left: 6px; }
+    .sdv-dialog::after { right: 6px; }
+
+    .sdv-rivet-bl, .sdv-rivet-br {
+      position: absolute;
+      bottom: 6px;
+      width: 6px;
+      height: 6px;
+      background: #f6c25b;
+      border: 2px solid #4a2511;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .sdv-rivet-bl { left: 6px; }
+    .sdv-rivet-br { right: 6px; }
+
+    /* ==========================================================================
+       TOP HUD BAR
+       ========================================================================== */
+    #hud {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top, 12px));
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .hud-badge {
+      background: #f9e3c4;
+      border: 3px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 2px #d97724,
+        0 3px 0 rgba(25, 12, 6, 0.4);
+      border-radius: 4px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #4a2511;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .hud-right-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .affection-bar-track {
+      width: 68px;
+      height: 12px;
+      background: #5b2d16;
+      border: 2px solid #3a1a0a;
+      padding: 1px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .affection-bar-fill {
+      width: 15%;
+      height: 100%;
+      background: linear-gradient(180deg, #ff6b8b 0%, #d92648 60%, #a31631 100%);
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #sound-btn {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
-      border: 2px solid #B87B56;
-      background: rgba(255, 248, 236, 0.8);
-      color: #7C4722;
-      font-size: 16px;
+      padding: 0;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    #sound-btn:active {
+      transform: translateY(2px);
+    }
+
+    .hud-icon-canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* ==========================================================================
+       BOTTOM ACTION HINT PILL
+       ========================================================================== */
+    #hint-pill {
+      position: absolute;
+      bottom: max(28px, env(safe-area-inset-bottom, 28px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(252, 228, 200, 0.94);
+      border: 3px solid #4a2511;
+      box-shadow: inset 0 0 0 2px #e07020, 0 4px 0 rgba(25, 12, 6, 0.45);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
       font-weight: 800;
+      color: #4a2511;
+      white-space: nowrap;
+      z-index: 15;
+      pointer-events: none;
+      animation: floatHint 1.8s ease-in-out infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -4px); }
+    }
+
+    /* ==========================================================================
+       MODAL OVERLAYS ("爱上我了吗", "BOOM！！", "我也爱你呀 霄宝")
+       ========================================================================== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 16, 32, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sdv-dialog {
+      width: min(336px, 90vw);
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: scale(0.88);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.active .sdv-dialog {
+      transform: scale(1);
+    }
+
+    /* Portrait Frame inside Dialog */
+    .portrait-frame {
+      width: 124px;
+      height: 124px;
+      background: #fff5e8;
+      border: 4px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 3px #c86d2d,
+        0 4px 0 rgba(74, 37, 17, 0.25);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .portrait-frame.dark-bg {
+      background: #2b1d19;
+    }
+
+    .portrait-frame canvas {
+      width: 108px;
+      height: 108px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Main Choice Heading */
+    .dialog-heading {
+      font-size: 24px;
+      font-weight: 900;
+      color: #4a2511;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    /* Ending Titles */
+    .boom-heading {
+      font-size: 36px;
+      font-weight: 900;
+      color: #d92626;
+      letter-spacing: 2px;
+      margin: 4px 0 22px;
+      text-shadow:
+        2px 2px 0 #4a2511,
+        -1px -1px 0 #ffd147;
+      animation: boomPulse 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes boomPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .love-heading {
+      font-size: 26px;
+      font-weight: 900;
+      color: #e62e6b;
+      letter-spacing: 1px;
+      margin: 4px 0 22px;
+      text-shadow:
+        1.5px 1.5px 0 #ffffff,
+        0 3px 0 rgba(230, 46, 107, 0.2);
+    }
+
+    /* Choice Buttons Row */
+    .choice-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      min-height: 76px;
+    }
+
+    .heart-choice-btn {
+      width: 84px;
+      height: 76px;
+      background: #fff3dc;
+      border: 4px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 3px #e69d45,
+        0 5px 0 #4a2511;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 110;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    /* BOOM 炸弹结局页面 */
-    #boomEnding {
-      background: radial-gradient(circle at 50% 45%, #4A2424 0%, #261414 65%, #140A0A 100%);
-      color: #FFF;
+    .heart-choice-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        inset 0 0 0 3px #e69d45,
+        0 1px 0 #4a2511;
     }
 
-    .boom-shake {
-      animation: screenShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    .heart-choice-btn.red-opt {
+      background: #ffe9ee;
+      box-shadow:
+        inset 0 0 0 3px #ff8da8,
+        0 5px 0 #4a2511;
     }
 
-    #boomCanvas {
-      width: 220px;
-      height: 180px;
+    .heart-choice-btn canvas {
+      width: 48px;
+      height: 48px;
       image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      margin-bottom: 8px;
     }
 
-    .boom-title {
-      font-size: 52px;
-      font-weight: 900;
-      color: #FFCC33;
-      letter-spacing: 3px;
-      text-shadow:
-        0 4px 0 #D9381E,
-        0 8px 0 #4A0E0E,
-        0 0 24px rgba(255, 102, 0, 0.85);
-      margin-bottom: 28px;
-      animation: boomPulse 0.6s infinite alternate ease-in-out;
-    }
-
-    .retry-btn {
-      border: 4px solid #FFE2B8;
-      background: linear-gradient(180deg, #FF7043 0%, #D84315 100%);
-      box-shadow: 0 5px 0 #4E1609;
-      color: #FFF;
-      font-size: 17px;
-      font-weight: 800;
-      padding: 12px 28px;
+    /* Floating Runaway Gray Heart Button */
+    #runaway-gray-btn {
+      position: fixed;
+      z-index: 45;
+      width: 80px;
+      height: 72px;
+      background: #eceaeb;
+      border: 4px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 3px #b5b2b8,
+        0 5px 0 #4a2511;
       border-radius: 8px;
+      display: none;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      letter-spacing: 1px;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .retry-btn:active {
+    #runaway-gray-btn.visible {
+      display: flex;
+    }
+
+    #runaway-gray-btn canvas {
+      width: 46px;
+      height: 46px;
+      image-rendering: pixelated;
+    }
+
+    /* Stardew Yellow Action Button */
+    .sdv-action-btn {
+      min-width: 164px;
+      padding: 12px 24px;
+      background: #f9e596;
+      border: 4px solid #4a2511;
+      box-shadow:
+        inset 0 0 0 2px #fff6cc,
+        inset 0 -3px 0 #d9a738,
+        0 4px 0 #4a2511;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #4a2511;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .sdv-action-btn:active {
       transform: translateY(3px);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes popUp {
-      0% { transform: scale(0.75); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.16); }
-    }
-
-    @keyframes boomPulse {
-      from { transform: scale(0.96) rotate(-1deg); }
-      to { transform: scale(1.05) rotate(1deg); }
-    }
-
-    @keyframes floatUpFade {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(-28px); opacity: 0; }
-    }
-
-    @keyframes screenShake {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-10px, 6px); }
-      30% { transform: translate(10px, -6px); }
-      45% { transform: translate(-8px, -4px); }
-      60% { transform: translate(8px, 5px); }
-      75% { transform: translate(-5px, 2px); }
+      box-shadow:
+        inset 0 0 0 2px #fff6cc,
+        0 1px 0 #4a2511;
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <div class="stardew-header">
-      <h1>✦ 星露谷心动日记 ✦</h1>
+  <div id="game-wrapper">
+    <!-- Fullscreen Pixel Art Scene Canvas -->
+    <canvas id="scene"></canvas>
+
+    <!-- Top Stardew Valley HUD -->
+    <header id="hud">
+      <div class="hud-badge">
+        <canvas id="hud-heart-left" class="hud-icon-canvas" width="16" height="16" style="width:18px;height:18px;"></canvas>
+        <span class="hud-title">星露谷心动日记</span>
+      </div>
+
+      <div class="hud-right-group">
+        <div class="hud-badge">
+          <canvas id="hud-heart-right" class="hud-icon-canvas" width="16" height="16" style="width:16px;height:16px;"></canvas>
+          <div class="affection-bar-track">
+            <div id="affection-fill" class="affection-bar-fill"></div>
+          </div>
+        </div>
+        <button id="sound-btn" class="hud-badge" aria-label="切换音效" title="切换音效">
+          <canvas id="sound-icon" class="hud-icon-canvas" width="16" height="16" style="width:18px;height:18px;"></canvas>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bottom Interactive Prompt -->
+    <div id="hint-pill">轻点或按住松手，射出爱心箭 💘</div>
+
+    <!-- Stage 3: "爱上我了吗" Choice Dialog -->
+    <div id="choice-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="sdv-box sdv-dialog">
+        <span class="sdv-rivet-bl"></span>
+        <span class="sdv-rivet-br"></span>
+        <div class="portrait-frame">
+          <canvas id="wink-portrait-canvas" width="48" height="48"></canvas>
+        </div>
+        <h2 class="dialog-heading">爱上我了吗</h2>
+        <div class="choice-row">
+          <button id="btn-red-heart" class="heart-choice-btn red-opt" aria-label="红色爱心">
+            <canvas id="icon-red-heart" width="32" height="32"></canvas>
+          </button>
+          <button id="btn-gray-heart-slot" class="heart-choice-btn" aria-label="灰色裂开爱心">
+            <canvas id="icon-gray-heart-slot" width="32" height="32"></canvas>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="stage-wrap">
-      <canvas id="gameCanvas" width="360" height="360"></canvas>
+    <!-- Runaway Gray Cracked Heart Button (Moves across screen when chased) -->
+    <button id="runaway-gray-btn" aria-label="灰色裂开爱心">
+      <canvas id="icon-gray-heart-floating" width="32" height="32"></canvas>
+    </button>
+
+    <!-- Stage 4A: "BOOM！！" Bomb Popup (STRICTLY NO EXTRA SUBTITLE TEXT) -->
+    <div id="boom-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="sdv-box sdv-dialog">
+        <span class="sdv-rivet-bl"></span>
+        <span class="sdv-rivet-br"></span>
+        <div class="portrait-frame dark-bg">
+          <canvas id="bomb-portrait-canvas" width="40" height="40"></canvas>
+        </div>
+        <h2 class="boom-heading">BOOM！！</h2>
+        <button id="btn-rechoose" class="sdv-action-btn">重新选择</button>
+      </div>
     </div>
 
-    <div class="controls-area">
-      <div class="hint-pill" id="hintPill">点击下方按钮或屏幕，拉满木弓射出爱心箭</div>
-      <button class="stardew-btn" id="shootBtn">🏹 射出粉红心箭</button>
-    </div>
-  </div>
-
-  <!-- 爱上我了吗？弹窗 -->
-  <div class="modal-overlay" id="loveModal">
-    <div class="stardew-dialog">
-      <div class="dialog-heart-icon">💘</div>
-      <div class="dialog-title">爱上我了吗？</div>
-      <div class="choice-row" id="choiceRow">
-        <button class="choice-btn love" id="yesHeartBtn">❤️ 爱上了</button>
-        <button class="choice-btn broken" id="noHeartBtn">💔 还没呢</button>
+    <!-- Stage 4B: "我也爱你呀 霄宝" Kiss Popup (STRICTLY NO EXTRA SUBTITLE TEXT) -->
+    <div id="love-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="sdv-box sdv-dialog">
+        <span class="sdv-rivet-bl"></span>
+        <span class="sdv-rivet-br"></span>
+        <div class="portrait-frame">
+          <canvas id="kiss-portrait-canvas" width="48" height="48"></canvas>
+        </div>
+        <h2 class="love-heading">我也爱你呀 霄宝</h2>
+        <button id="btn-replay" class="sdv-action-btn">再玩一次 ♥</button>
       </div>
     </div>
   </div>
 
-  <!-- 庆祝结局页面（无下方多余文字） -->
-  <div class="ending-screen" id="loveEnding">
-    <canvas id="celebrationCanvas"></canvas>
-    <button class="corner-replay" id="cornerReplayBtn" title="再玩一次">↻</button>
-    <div class="love-card">
-      <canvas id="coupleHappyCanvas" width="220" height="140"></canvas>
-      <div class="love-main-text">我也爱你呀 霄宝</div>
-    </div>
-  </div>
-
-  <!-- BOOM！！炸弹页面 -->
-  <div class="ending-screen" id="boomEnding">
-    <canvas id="boomCanvas" width="220" height="180"></canvas>
-    <div class="boom-title">BOOM！！</div>
-    <button class="retry-btn" id="retryBtn">重新选择 ❤️</button>
-  </div>
-
   <script>
-    // ==========================================
-    // 1. 复古 8-bit 音效合成器 (无需外部音频文件)
-    // ==========================================
-    const AudioFX = (() => {
-      let ctx = null;
-      function ensureCtx() {
-        if (!ctx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) ctx = new AudioContext();
+    /**
+     * ============================================================================
+     * STARDEW LOVE DIARY (星露谷心动日记)
+     * High-Density Chibi Pixel Art Engine + Web Audio Chiptune Synthesizer
+     * ============================================================================
+     */
+    (function () {
+      "use strict";
+
+      /* --------------------------------------------------------------------------
+         1. WEB AUDIO API RETRO 8-BIT SOUND EFFECTS & GENTLE CHIPTUNE MELODY
+         -------------------------------------------------------------------------- */
+      class RetroAudio {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+          this.bgmTimer = null;
+          this.bgmStep = 0;
         }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-      }
-      function playTone(freq, type, duration, startTimeOffset = 0, endFreq = null, vol = 0.12) {
-        try {
-          ensureCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime + startTimeOffset;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-          gain.gain.setValueAtTime(vol, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration);
-        } catch (e) {}
-      }
-      return {
-        shoot() {
-          playTone(320, 'triangle', 0.16, 0, 780, 0.14);
-        },
-        hit() {
-          playTone(523.25, 'sine', 0.12, 0, null, 0.15);
-          playTone(659.25, 'sine', 0.12, 0.09, null, 0.15);
-          playTone(783.99, 'sine', 0.22, 0.18, null, 0.16);
-        },
-        dodge() {
-          playTone(440, 'square', 0.09, 0, 260, 0.08);
-        },
-        win() {
-          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-          notes.forEach((n, i) => playTone(n, 'triangle', 0.16, i * 0.11, null, 0.14));
-        },
-        boom() {
-          playTone(140, 'sawtooth', 0.55, 0, 32, 0.22);
-          playTone(95, 'square', 0.6, 0.04, 24, 0.2);
-        }
-      };
-    })();
 
-    // ==========================================
-    // 2. 高密度星露谷像素角色矩阵 (深棕色细描边 #4A2E1B)
-    // ==========================================
-    const PALETTE = {
-      '.': null,
-      'O': '#4A2E1B', // 星露谷深棕色细描边
-      'G': '#FFD43B', // 皇冠金
-      'Y': '#FFF3BF', // 皇冠高光
-      'D': '#D99B00', // 皇冠暗金
-      'J': '#FF5C93', // 皇冠粉宝石
-      'H': '#1E1B24', // 黑发主色
-      'L': '#3A3447', // 黑发高光
-      'S': '#FFE2C8', // 肤色
-      's': '#F2C3A0', // 肤色阴影
-      'B': '#FF8FA3', // 腮红
-      'E': '#2B1810', // 眼睛
-      'W': '#FFFDF8', // 米白色毛绒领主色
-      'C': '#EFE5D1', // 米白衣物阴影
-      'P': '#D9CCB4', // 毛绒纹理描边
-      'U': '#5C4033', // 棕色小鞋
-      // 男生配色
-      'M': '#CFD4DC', // 浅灰连帽卫衣兜帽
-      'm': '#A7AFB9', // 浅灰兜帽阴影
-      'K': '#23262E', // 黑色短袖 & 宽松长裤
-      'k': '#3B404D', // 黑色衣物高光
-      'T': '#F8F9FA', // 条纹长袖白色条
-      'R': '#343A40', // 条纹长袖深灰条
-      'N': '#EAECEF', // 运动鞋
-      // 木弓与粉红心箭
-      'w': '#9C5A32', // 木弓主色
-      'b': '#C77D4B', // 木弓亮部
-      'r': '#E6DEC8', // 弓弦
-      'A': '#FF4D8D', // 粉红爱心箭头
-      'a': '#FFA6C9'  // 粉红爱心高光
-    };
-
-    // 女方立绘：32x42 高密度像素（金色小皇冠 + 黑长卷发空气刘海 + 米白色毛绒领上衣）
-    const GIRL_SPRITE = [
-      "...........O...OO...O...........",
-      "..........OGO.OGYO.OGO..........",
-      "..........OGGOOGJGOOGO..........",
-      "..........OODGGGGGGDOO..........",
-      ".........OOHHHHHHHHHHOO.........",
-      ".......OOHHHHHHHHHHHHHHOO.......",
-      "......OHHHLHHHHHHHHHLHHHHO......",
-      ".....OHHHHHHHHHHHHHHHHHHHHO.....",
-      "....OHHHHHOOHHOOOOHHOOHHHHHO....",
-      "....OHHHHOSSSSOSSOSSSSOHHHHO....",
-      "...OHHHHHOSSSSSSSSSSSSOHHHHHO...",
-      "...OHHHHHOSSESSSSSSESSOHHHHHO...",
-      "...OHHHHHOSSESSSSSSESSOHHHHHO...",
-      "..OHHHHHHOSBBSSSSSSBBSSOHHHHHO..",
-      "..OHHHHHHOSSSSSssSSSSSSOHHHHHO..",
-      "..OHHHHHHHOSSSSSSSSSSSOHHHHHHO..",
-      ".OHHHHHHHHHOSSSSSSSSSOHHHHHHHHO.",
-      ".OHHHHHHHOOPWWWWWWWWWPOOHHHHHHO.",
-      "OHHHHHHHOPWWWWWWWWWWWWWPCHHHHHHO",
-      "OHHHHHHOPWWWWWWWWWWWWWWWPCHHHHHO",
-      ".OHHHHHOOPWWWWWWWWWWWWWPOOHHHHO.",
-      "OHHHHHHHOCCWWWWWWWWWWWCCOHHHHHHO",
-      ".OHHHHHOSSCCWWWWWWWWWCCSSOHHHHO.",
-      ".OHHHHHOSSCCWWWWWWWWWCCSSOHHHHO.",
-      "..OHHHHOSSCCWWWWWWWWWCCSSOHHHO..",
-      "..OHHHHOSSCCWWWWWWWWWCCSSOHHHO..",
-      "...OHHHOOOCCCCCCCCCCCCCOOOOHHO..",
-      "....OHHO.OCCCCCCCCCCCCCO.OHHO...",
-      ".....OO..OCCCCCCCCCCCCCO..OO....",
-      ".........OCCCCCCCCCCCCCO........",
-      ".........OCCCCCCCCCCCCCO........",
-      "..........OOOOOOOOOOOOO.........",
-      "...........OSSS...SSSO..........",
-      "...........OSSS...SSSO..........",
-      "...........OSSS...SSSO..........",
-      "..........OOUUUO.OUUUOO.........",
-      "..........OOOOOO.OOOOOO........."
-    ];
-
-    // 男方立绘（侧身拉木弓姿势）：34x37 高密度像素（黑发 + 浅灰连帽卫衣兜帽 + 黑短袖叠穿条纹长袖 + 宽松黑长裤）
-    const BOY_SPRITE = [
-      ".........OOOOOOOOOO...............",
-      ".......OOHHHHHHHHHHOO.............",
-      "......OHHHLHHHHHHHHHHO............",
-      ".....OHHHHHHHHHHHHHHHHO...........",
-      ".....OHHHHHHHOOOOHHHHHO...........",
-      "....OHHHHHHOSSSSSSOOHHO...........",
-      "....OHHHHHOSSSSSSESOO.............",
-      "....OHHHHHOSSSSSSESOO.............",
-      ".....OHHHHOSSSSSSBBsO.............",
-      "......OOMMMOSSSSSSOO..............",
-      ".....OMMMMMMOOOOOO................",
-      "....OMMMMMmmKKKKKKOO..............",
-      "...OMMMMMmmKKKKKKKKKO.............",
-      "...OMMMMmmKKKKKKKKKKKOOOO.........",
-      "....OOOOOOKKKKKKKKKKKTRTRO........",
-      "........OOKKKKKKKKKKKTRTROOO......",
-      "........OOKKKKKKKKKKKTRTRSSSO.....",
-      "........OOKKKKKKKKKKKTRTRSSSO.....",
-      "........OOKKKKKKKKKKKOOOOOOO......",
-      "........OOKKKKKKKKKKKO............",
-      "........OOKKKKKKKKKKKO............",
-      "........OOKKKKKKKKKKKO............",
-      "........OOKKKKKKKKKKKO............",
-      "........OOKKKKKKKKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OOKKKKKOOKKKKO............",
-      "........OONNNNNOONNNNO............",
-      "........OOOOOOOOOOOOOO............"
-    ];
-
-    function drawPixelMatrix(ctx, matrix, startX, startY, scale, options = {}) {
-      for (let r = 0; r < matrix.length; r++) {
-        const row = matrix[r];
-        for (let c = 0; c < row.length; c++) {
-          let ch = row[c];
-          if (ch === '.') continue;
-          let color = PALETTE[ch];
-          // 心动状态：眼睛变爱心粉、腮红加深
-          if (options.blush && ch === 'B') color = '#FF4D79';
-          if (options.heartEyes && ch === 'E') color = '#FF2A6D';
-          ctx.fillStyle = color;
-          ctx.fillRect(
-            Math.round(startX + c * scale),
-            Math.round(startY + r * scale),
-            scale,
-            scale
-          );
-        }
-      }
-    }
-
-    // 绘制男方手中的木弓与搭在弦上的粉色爱心箭
-    function drawWoodenBow(ctx, bowX, bowY, scale, pullOffset, hasArrow) {
-      // 木弓弧形像素
-      const bowPixels = [
-        [0, -9, 'O'], [1, -9, 'w'],
-        [2, -8, 'O'], [3, -8, 'b'], [4, -7, 'w'],
-        [4, -6, 'w'], [5, -5, 'b'], [5, -4, 'w'],
-        [6, -3, 'w'], [6, -2, 'b'], [6, -1, 'w'],
-        [6,  0, 'w'], [6,  1, 'b'], [6,  2, 'w'],
-        [5,  3, 'w'], [5,  4, 'b'], [4,  5, 'w'],
-        [4,  6, 'w'], [3,  7, 'b'], [2,  8, 'O'],
-        [1,  9, 'w'], [0,  9, 'O']
-      ];
-      bowPixels.forEach(([dx, dy, col]) => {
-        ctx.fillStyle = PALETTE[col];
-        ctx.fillRect(bowX + dx * scale, bowY + dy * scale, scale, scale);
-      });
-
-      // 弓弦（随拉弓动作向后绷紧）
-      const stringPullX = bowX - pullOffset * scale;
-      ctx.fillStyle = '#8C7B6B';
-      // 上半弦
-      for (let i = 0; i <= 9; i++) {
-        const t = i / 9;
-        const sx = Math.round(bowX + (stringPullX - bowX) * t);
-        const sy = Math.round(bowY - 9 * scale + i * scale);
-        ctx.fillRect(sx, sy, Math.max(2, Math.floor(scale * 0.7)), scale);
-      }
-      // 下半弦
-      for (let i = 0; i <= 9; i++) {
-        const t = i / 9;
-        const sx = Math.round(bowX + (stringPullX - bowX) * t);
-        const sy = Math.round(bowY + 9 * scale - i * scale);
-        ctx.fillRect(sx, sy, Math.max(2, Math.floor(scale * 0.7)), scale);
-      }
-
-      if (hasArrow) {
-        drawPinkHeartArrow(ctx, stringPullX, bowY, scale);
-      }
-    }
-
-    // 绘制粉色爱心箭
-    function drawPinkHeartArrow(ctx, tailX, centerY, scale) {
-      // 箭尾羽毛
-      ctx.fillStyle = '#FFA6C9';
-      ctx.fillRect(tailX, centerY - scale, scale * 2, scale);
-      ctx.fillRect(tailX, centerY + scale, scale * 2, scale);
-
-      // 箭杆
-      ctx.fillStyle = '#B57245';
-      ctx.fillRect(tailX + scale, centerY, scale * 11, scale);
-
-      // 粉色像素爱心箭头
-      const hx = tailX + scale * 11;
-      const hy = centerY - scale * 2;
-      const heartTip = [
-        ".AA.AA.",
-        "AaAAAAA",
-        "AAAAAAA",
-        ".AAAAA.",
-        "..AAA..",
-        "...A..."
-      ];
-      for (let r = 0; r < heartTip.length; r++) {
-        for (let c = 0; c < heartTip[r].length; c++) {
-          const ch = heartTip[r][c];
-          if (ch === '.') continue;
-          ctx.fillStyle = ch === 'a' ? '#FFC2D9' : '#FF4785';
-          ctx.fillRect(hx + c * scale, hy + r * scale, scale, scale);
-        }
-      }
-    }
-
-    // ==========================================
-    // 3. 主舞台动画与射箭交互状态机
-    // ==========================================
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const shootBtn = document.getElementById('shootBtn');
-    const hintPill = document.getElementById('hintPill');
-    const loveModal = document.getElementById('loveModal');
-
-    let state = 'IDLE'; // IDLE | DRAWING | FLYING | HIT
-    let frame = 0;
-    let drawProgress = 0;
-    let arrowX = 0;
-    let arrowY = 0;
-    let particles = [];
-    let modalTimer = null;
-
-    function spawnHeartParticles(x, y, count = 18) {
-      const colors = ['#FF4D8D', '#FF85B3', '#FFD166', '#FF2A6D'];
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const speed = 1.4 + Math.random() * 2.8;
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
-          life: 1,
-          decay: 0.015 + Math.random() * 0.015,
-          size: 3 + Math.floor(Math.random() * 3),
-          color: colors[i % colors.length]
-        });
-      }
-    }
-
-    function drawPixelHeartShape(ctx, cx, cy, s, color) {
-      const shape = [
-        ".11.11.",
-        "1111111",
-        "1111111",
-        ".11111.",
-        "..111..",
-        "...1..."
-      ];
-      ctx.fillStyle = color;
-      for (let r = 0; r < shape.length; r++) {
-        for (let c = 0; c < shape[r].length; c++) {
-          if (shape[r][c] === '1') {
-            ctx.fillRect(Math.round(cx + (c - 3) * s), Math.round(cy + (r - 3) * s), s, s);
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
           }
         }
-      }
-    }
 
-    function triggerShoot() {
-      if (state !== 'IDLE') return;
-      state = 'DRAWING';
-      drawProgress = 0;
-      shootBtn.disabled = true;
-      shootBtn.textContent = '💘 蓄力射箭中...';
-      AudioFX.shoot();
-    }
-
-    shootBtn.addEventListener('click', triggerShoot);
-    canvas.addEventListener('click', triggerShoot);
-
-    function renderMainStage() {
-      frame++;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const scale = 4;
-      const groundY = 278;
-
-      // 浅米色背景上的星露谷草地小点缀
-      ctx.fillStyle = '#E6D8BE';
-      ctx.fillRect(24, groundY + 2, 312, 6);
-      ctx.fillStyle = '#D5C3A3';
-      ctx.fillRect(46, groundY + 10, 268, 4);
-
-      // 小野花点缀
-      const flowers = [
-        [52, groundY - 4, '#FF8FA3'],
-        [176, groundY - 3, '#FFD166'],
-        [308, groundY - 4, '#FF8FA3']
-      ];
-      flowers.forEach(([fx, fy, fc]) => {
-        ctx.fillStyle = '#7FB069';
-        ctx.fillRect(fx, fy, 3, 5);
-        ctx.fillStyle = fc;
-        ctx.fillRect(fx - 2, fy - 3, 7, 4);
-      });
-
-      // 计算角色位置与呼吸起伏
-      const bob = Math.sin(frame * 0.08) * 2;
-      const boyX = 28;
-      const boyY = groundY - BOY_SPRITE.length * scale + bob;
-
-      const girlBob = state === 'HIT' ? -Math.abs(Math.sin(frame * 0.25)) * 7 : Math.sin(frame * 0.08 + 1.5) * 2;
-      const girlX = 212;
-      const girlY = groundY - GIRL_SPRITE.length * scale + girlBob;
-
-      // 绘制男方（侧身拉弓）
-      drawPixelMatrix(ctx, BOY_SPRITE, boyX, boyY, scale);
-
-      // 拉弓状态控制
-      let pullOffset = 1 + Math.sin(frame * 0.08) * 0.5;
-      let bowHasArrow = true;
-
-      if (state === 'DRAWING') {
-        drawProgress += 0.08;
-        pullOffset = 1 + Math.min(drawProgress, 1) * 4.5;
-        if (drawProgress >= 1) {
-          state = 'FLYING';
-          arrowX = boyX + 26 * scale;
-          arrowY = boyY + 17 * scale;
-          bowHasArrow = false;
+        toggleMute() {
+          this.muted = !this.muted;
+          if (this.muted) {
+            this.stopBgm();
+          } else {
+            this.ensureContext();
+            this.playTone(660, 0.08, "square", 0.06);
+          }
+          return this.muted;
         }
-      } else if (state === 'FLYING' || state === 'HIT') {
-        pullOffset = 0.5;
-        bowHasArrow = false;
-      }
 
-      drawWoodenBow(ctx, boyX + 27 * scale, boyY + 17 * scale, scale, pullOffset, bowHasArrow);
+        playTone(freq, duration, type = "square", gainVal = 0.08, delay = 0, slideTo = null) {
+          if (this.muted) return;
+          this.ensureContext();
+          if (!this.ctx) return;
 
-      // 绘制女方（戴金色小皇冠 + 黑长卷发空气刘海 + 米白毛绒领上衣）
-      drawPixelMatrix(ctx, GIRL_SPRITE, girlX, girlY, scale, {
-        blush: state === 'HIT',
-        heartEyes: state === 'HIT'
-      });
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
 
-      // 心动头顶大爱心
-      if (state === 'HIT') {
-        const floatY = girlY - 18 + Math.sin(frame * 0.15) * 4;
-        drawPixelHeartShape(ctx, girlX + 16 * scale, floatY, 4, '#FF3B7F');
-      }
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          }
 
-      // 飞行中的粉色爱心箭
-      if (state === 'FLYING') {
-        arrowX += 6.2;
-        arrowY -= Math.sin(((arrowX - 130) / 110) * Math.PI) * 1.1;
-        drawPinkHeartArrow(ctx, arrowX, arrowY, scale);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-        if (frame % 2 === 0) {
-          particles.push({
-            x: arrowX,
-            y: arrowY + (Math.random() - 0.5) * 8,
-            vx: -0.6,
-            vy: (Math.random() - 0.5) * 0.8,
-            life: 1,
-            decay: 0.04,
-            size: 3,
-            color: '#FF85B3'
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        playBowDraw() {
+          this.playTone(220, 0.14, "triangle", 0.07, 0, 380);
+        }
+
+        playArrowShoot() {
+          this.playTone(520, 0.16, "triangle", 0.1, 0, 980);
+          this.playTone(780, 0.12, "square", 0.05, 0.04, 1240);
+        }
+
+        playHeartHit() {
+          // Sweet Stardew-style arpeggio chime
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((n, idx) => {
+            this.playTone(n, 0.18, "triangle", 0.1, idx * 0.065);
           });
         }
 
-        // 命中女方触发心动动画
-        if (arrowX + 12 * scale >= girlX + 8 * scale) {
-          state = 'HIT';
-          AudioFX.hit();
-          hintPill.textContent = '💘 击中啦！心动值已满格！';
-          spawnHeartParticles(girlX + 16 * scale, girlY + 14 * scale, 26);
-
-          modalTimer = setTimeout(() => {
-            loveModal.classList.add('active');
-          }, 950);
+        playHeartbeat() {
+          this.playTone(130, 0.09, "sine", 0.14, 0, 75);
+          this.playTone(115, 0.12, "sine", 0.12, 0.13, 65);
         }
-      }
 
-      // 更新并绘制像素粒子
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
+        playDodge() {
+          this.playTone(360, 0.08, "square", 0.07, 0, 640);
+          this.playTone(540, 0.09, "square", 0.06, 0.07, 320);
         }
-        ctx.globalAlpha = Math.max(0, p.life);
-        drawPixelHeartShape(ctx, p.x, p.y, Math.max(2, Math.round(p.size * 0.6)), p.color);
-        ctx.globalAlpha = 1;
-      }
 
-      requestAnimationFrame(renderMainStage);
-    }
+        playExplosion() {
+          if (this.muted) return;
+          this.ensureContext();
+          if (!this.ctx) return;
 
-    requestAnimationFrame(renderMainStage);
-
-    // ==========================================
-    // 4. 弹窗按钮与追点三次灰色裂开爱心逻辑
-    // ==========================================
-    const yesHeartBtn = document.getElementById('yesHeartBtn');
-    const noHeartBtn = document.getElementById('noHeartBtn');
-    const loveEnding = document.getElementById('loveEnding');
-    const boomEnding = document.getElementById('boomEnding');
-    const retryBtn = document.getElementById('retryBtn');
-    const cornerReplayBtn = document.getElementById('cornerReplayBtn');
-
-    let brokenHeartClicks = 0;
-
-    function showDodgeTip(x, y, text) {
-      const tip = document.createElement('div');
-      tip.className = 'dodge-tip';
-      tip.textContent = text;
-      tip.style.left = `${Math.min(window.innerWidth - 130, Math.max(12, x - 30))}px`;
-      tip.style.top = `${Math.max(20, y - 34)}px`;
-      document.body.appendChild(tip);
-      setTimeout(() => tip.remove(), 850);
-    }
-
-    noHeartBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      brokenHeartClicks++;
-
-      if (brokenHeartClicks >= 3) {
-        // 追点三次灰色裂开爱心 -> 触发 BOOM！！页面
-        loveModal.classList.remove('active');
-        AudioFX.boom();
-        boomEnding.classList.add('active');
-        boomEnding.classList.remove('boom-shake');
-        void boomEnding.offsetWidth;
-        boomEnding.classList.add('boom-shake');
-        startBoomAnimation();
-        return;
-      }
-
-      AudioFX.dodge();
-      const rect = noHeartBtn.getBoundingClientRect();
-      const tips = ['诶？滑走了~ (1/3)', '还追呀！(2/3)'];
-      showDodgeTip(rect.left, rect.top, tips[brokenHeartClicks - 1]);
-
-      // 约束在手机安全视口内随机瞬移
-      const pad = 24;
-      const maxLeft = window.innerWidth - rect.width - pad;
-      const maxTop = window.innerHeight - rect.height - pad - 30;
-      const nextLeft = Math.floor(pad + Math.random() * Math.max(40, maxLeft - pad));
-      const nextTop = Math.floor(pad + 40 + Math.random() * Math.max(60, maxTop - pad - 40));
-
-      noHeartBtn.style.position = 'fixed';
-      noHeartBtn.style.left = `${nextLeft}px`;
-      noHeartBtn.style.top = `${nextTop}px`;
-    });
-
-    // 点击红色爱心 -> 显示「我也爱你呀 霄宝」庆祝页面
-    yesHeartBtn.addEventListener('click', () => {
-      loveModal.classList.remove('active');
-      AudioFX.win();
-      loveEnding.classList.add('active');
-      startCelebrationAnimation();
-    });
-
-    // ==========================================
-    // 5. 庆祝页面画布（双人贴贴 + 漫天粉红像素爱心）
-    // ==========================================
-    let celebRAF = null;
-    function startCelebrationAnimation() {
-      const cCanvas = document.getElementById('celebrationCanvas');
-      const cCtx = cCanvas.getContext('2d');
-      cCanvas.width = window.innerWidth;
-      cCanvas.height = window.innerHeight;
-
-      const coupleCanvas = document.getElementById('coupleHappyCanvas');
-      const cpCtx = coupleCanvas.getContext('2d');
-
-      const fallingHearts = Array.from({ length: 34 }, () => ({
-        x: Math.random() * cCanvas.width,
-        y: Math.random() * cCanvas.height,
-        vy: 1 + Math.random() * 1.8,
-        vx: (Math.random() - 0.5) * 0.8,
-        size: 3 + Math.floor(Math.random() * 3),
-        color: ['#FF4D8D', '#FF85B3', '#FF2A6D', '#FFB3C6'][Math.floor(Math.random() * 4)]
-      }));
-
-      let t = 0;
-      function loop() {
-        t++;
-        // 背景飘落爱心
-        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-        fallingHearts.forEach((h) => {
-          h.y += h.vy;
-          h.x += h.vx + Math.sin(t * 0.03 + h.y * 0.02) * 0.4;
-          if (h.y > cCanvas.height + 20) {
-            h.y = -15;
-            h.x = Math.random() * cCanvas.width;
+          // White noise burst + low square rumble
+          const bufferSize = this.ctx.sampleRate * 0.45;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
           }
-          drawPixelHeartShape(cCtx, h.x, h.y, h.size, h.color);
-        });
 
-        // 双人同框像素立绘
-        cpCtx.clearRect(0, 0, coupleCanvas.width, coupleCanvas.height);
-        const s = 3;
-        const bounce = Math.abs(Math.sin(t * 0.1)) * 4;
-        drawPixelMatrix(cpCtx, BOY_SPRITE, 16, 22 - bounce, s);
-        drawPixelMatrix(cpCtx, GIRL_SPRITE, 108, 19 - bounce, s, { blush: true, heartEyes: true });
-        drawPixelHeartShape(cpCtx, 110, 16 + Math.sin(t * 0.12) * 3, 4, '#FF2A6D');
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
 
-        celebRAF = requestAnimationFrame(loop);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(900, this.ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.45);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.22, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.45);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start();
+
+          this.playTone(140, 0.38, "sawtooth", 0.14, 0, 38);
+        }
+
+        playLoveVictory() {
+          const melody = [
+            { f: 523.25, d: 0.14, t: 0.0 },
+            { f: 659.25, d: 0.14, t: 0.14 },
+            { f: 783.99, d: 0.14, t: 0.28 },
+            { f: 1046.50, d: 0.28, t: 0.42 },
+            { f: 880.00, d: 0.14, t: 0.72 },
+            { f: 1046.50, d: 0.42, t: 0.88 }
+          ];
+          melody.forEach(m => {
+            this.playTone(m.f, m.d, "triangle", 0.11, m.t);
+            this.playTone(m.f * 0.5, m.d, "sine", 0.07, m.t);
+          });
+        }
+
+        startGentleBgm() {
+          if (this.bgmTimer || this.muted) return;
+          const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+          this.bgmTimer = setInterval(() => {
+            if (this.muted) return;
+            const freq = notes[this.bgmStep % notes.length];
+            this.playTone(freq, 0.24, "sine", 0.025);
+            this.bgmStep++;
+          }, 520);
+        }
+
+        stopBgm() {
+          if (this.bgmTimer) {
+            clearInterval(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        }
       }
-      if (celebRAF) cancelAnimationFrame(celebRAF);
-      loop();
-    }
 
-    // ==========================================
-    // 6. BOOM！！炸弹像素动画
-    // ==========================================
-    let boomRAF = null;
-    function startBoomAnimation() {
-      const bCanvas = document.getElementById('boomCanvas');
-      const bCtx = bCanvas.getContext('2d');
-      const sparks = Array.from({ length: 32 }, (_, i) => {
-        const ang = (Math.PI * 2 * i) / 32;
-        const spd = 1.5 + Math.random() * 3.5;
-        return {
-          x: 110,
-          y: 95,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          color: ['#FFCC33', '#FF5722', '#FFF59D', '#E64A19'][i % 4],
-          size: 4 + Math.floor(Math.random() * 4)
+      const audio = new RetroAudio();
+
+      /* --------------------------------------------------------------------------
+         2. PIXEL ART SPRITE BAKER (HIGH-DENSITY 48x64 & 56x64 MATRICES)
+         -------------------------------------------------------------------------- */
+      function createOffscreenCanvas(w, h) {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        return { canvas: c, ctx };
+      }
+
+      function drawPixels(ctx, rows, palette, offsetX = 0, offsetY = 0) {
+        for (let y = 0; y < rows.length; y++) {
+          const row = rows[y];
+          for (let x = 0; x < row.length; x++) {
+            const ch = row[x];
+            if (ch !== "." && palette[ch]) {
+              ctx.fillStyle = palette[ch];
+              ctx.fillRect(offsetX + x, offsetY + y, 1, 1);
+            }
+          }
+        }
+      }
+
+      /**
+       * Helper to draw a crisp pixel-art oval / blob / line onto an integer pixel grid
+       * so our 48x64 and 56x64 chibi sprites have rich organic curls, hood folds, and shading
+       */
+      function pxRect(ctx, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function pxEllipse(ctx, cx, cy, rx, ry, color) {
+        ctx.fillStyle = color;
+        const x0 = Math.floor(cx - rx);
+        const x1 = Math.ceil(cx + rx);
+        const y0 = Math.floor(cy - ry);
+        const y1 = Math.ceil(cy + ry);
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const dx = (x - cx) / rx;
+            const dy = (y - cy) / ry;
+            if (dx * dx + dy * dy <= 1.0) {
+              ctx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+      }
+
+      function addDarkOutline(ctx, w, h, outlineColor = "#3b2018") {
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        const toOutline = [];
+        const isOpaque = (x, y) => {
+          if (x < 0 || y < 0 || x >= w || y >= h) return false;
+          return d[(y * w + x) * 4 + 3] > 128;
         };
-      });
-
-      let bt = 0;
-      function loop() {
-        bt++;
-        bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
-
-        // 像素爆炸云团
-        const rPulse = Math.sin(bt * 0.18) * 4;
-        const clouds = [
-          [110, 95, 44 + rPulse, '#FF5722'],
-          [82, 85, 28 + rPulse, '#FF9800'],
-          [138, 88, 30 + rPulse, '#FF9800'],
-          [110, 95, 26 + rPulse * 0.6, '#FFE082']
-        ];
-        clouds.forEach(([cx, cy, rad, col]) => {
-          bCtx.fillStyle = col;
-          for (let y = -rad; y <= rad; y += 6) {
-            for (let x = -rad; x <= rad; x += 6) {
-              if (x * x + y * y <= rad * rad) {
-                bCtx.fillRect(Math.round(cx + x), Math.round(cy + y), 6, 6);
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (!isOpaque(x, y)) {
+              if (
+                isOpaque(x - 1, y) ||
+                isOpaque(x + 1, y) ||
+                isOpaque(x, y - 1) ||
+                isOpaque(x, y + 1)
+              ) {
+                toOutline.push([x, y]);
               }
             }
           }
-        });
-
-        // 飞散火花像素
-        sparks.forEach((sp) => {
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          if (sp.x < 0 || sp.x > 220 || sp.y < 0 || sp.y > 180) {
-            sp.x = 110;
-            sp.y = 95;
-          }
-          bCtx.fillStyle = sp.color;
-          bCtx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
-        });
-
-        boomRAF = requestAnimationFrame(loop);
+        }
+        ctx.fillStyle = outlineColor;
+        for (const [x, y] of toOutline) {
+          ctx.fillRect(x, y, 1, 1);
+        }
       }
-      if (boomRAF) cancelAnimationFrame(boomRAF);
-      loop();
-    }
 
-    // ==========================================
-    // 7. 重置状态
-    // ==========================================
-    function resetGame() {
-      if (modalTimer) clearTimeout(modalTimer);
-      if (celebRAF) cancelAnimationFrame(celebRAF);
-      if (boomRAF) cancelAnimationFrame(boomRAF);
+      /* --------------------------------------------------------------------------
+         SPRITE 1: GIRL FULL-BODY CHIBI SPRITE (48x64)
+         Golden 3-pointed crown, voluminous dark brown curly hair + air bangs,
+         cream fluffy-collared dress, clasped hands, white socks & cream sneakers
+         -------------------------------------------------------------------------- */
+      function buildGirlSprite(heartstruck = false) {
+        const { canvas, ctx } = createOffscreenCanvas(48, 64);
 
-      loveEnding.classList.remove('active');
-      boomEnding.classList.remove('active');
-      loveModal.classList.remove('active');
+        const hairDark = "#331a12";
+        const hairMid = "#4d291d";
+        const hairLight = "#6e3d2c";
+        const skin = "#ffe2cf";
+        const skinShadow = "#f2bfa4";
+        const blush = heartstruck ? "#ff6b8b" : "#f598a2";
+        const dressBase = "#fff9ef";
+        const dressShade = "#e6d3bc";
+        const dressFur = "#ffffff";
+        const crownGold = "#f5c236";
+        const crownLight = "#fff3a1";
+        const crownShade = "#c98a18";
 
-      brokenHeartClicks = 0;
-      noHeartBtn.style.position = '';
-      noHeartBtn.style.left = '';
-      noHeartBtn.style.top = '';
+        // 1. Back Voluminous Curly Hair Mass
+        pxEllipse(ctx, 24, 29, 14, 17, hairDark);
+        pxEllipse(ctx, 24, 28, 12, 15, hairMid);
 
-      state = 'IDLE';
-      drawProgress = 0;
-      particles = [];
-      shootBtn.disabled = false;
-      shootBtn.textContent = '🏹 射出粉红心箭';
-      hintPill.textContent = '点击下方按钮或屏幕，拉满木弓射出爱心箭';
-    }
+        // Curly hair waves along left & right edges
+        const curlCenters = [
+          [11, 22, 3.2], [10, 28, 3.5], [10, 34, 3.5], [12, 40, 3.2], [14, 44, 2.5],
+          [37, 22, 3.2], [38, 28, 3.5], [38, 34, 3.5], [36, 40, 3.2], [34, 44, 2.5],
+          [16, 15, 4.0], [32, 15, 4.0], [24, 13, 5.0]
+        ];
+        for (const [cx, cy, r] of curlCenters) {
+          pxEllipse(ctx, cx, cy, r, r, hairDark);
+          pxEllipse(ctx, cx, cy - 0.5, r - 1.1, r - 1.1, hairMid);
+        }
+        // Hair highlight strands
+        pxRect(ctx, 15, 16, 2, 4, hairLight);
+        pxRect(ctx, 31, 16, 2, 4, hairLight);
+        pxRect(ctx, 11, 27, 2, 5, hairLight);
+        pxRect(ctx, 35, 27, 2, 5, hairLight);
+        pxRect(ctx, 12, 35, 2, 4, hairLight);
+        pxRect(ctx, 34, 35, 2, 4, hairLight);
 
-    retryBtn.addEventListener('click', resetGame);
-    cornerReplayBtn.addEventListener('click', resetGame);
+        // 2. Golden 3-Pointed Crown on Top of Head
+        pxRect(ctx, 19, 8, 10, 3, crownGold);
+        pxRect(ctx, 19, 10, 10, 1, crownShade);
+        // Three crown peaks
+        pxRect(ctx, 19, 6, 2, 2, crownGold);
+        pxRect(ctx, 23, 5, 2, 3, crownGold);
+        pxRect(ctx, 27, 6, 2, 2, crownGold);
+        pxRect(ctx, 23, 5, 1, 1, crownLight);
+        pxRect(ctx, 20, 8, 2, 1, crownLight);
+
+        // 3. Legs, Socks & Cream Sneakers
+        // Left leg
+        pxRect(ctx, 19, 46, 4, 5, skin);
+        pxRect(ctx, 19, 46, 4, 1, skinShadow);
+        pxRect(ctx, 19, 51, 4, 3, "#ffffff"); // sock
+        pxRect(ctx, 18, 54, 5, 4, dressBase); // shoe
+        pxRect(ctx, 18, 57, 5, 1, dressShade); // sole
+        pxRect(ctx, 19, 55, 2, 1, dressShade); // lace
+
+        // Right leg
+        pxRect(ctx, 25, 46, 4, 5, skin);
+        pxRect(ctx, 25, 46, 4, 1, skinShadow);
+        pxRect(ctx, 25, 51, 4, 3, "#ffffff"); // sock
+        pxRect(ctx, 25, 54, 5, 4, dressBase); // shoe
+        pxRect(ctx, 25, 57, 5, 1, dressShade); // sole
+        pxRect(ctx, 27, 55, 2, 1, dressShade); // lace
+
+        // 4. Cozy Cream-White Fluffy Dress & Pleated Skirt
+        pxRect(ctx, 17, 34, 14, 8, dressBase);
+        pxRect(ctx, 16, 41, 16, 5, dressBase);
+        // Skirt pleats
+        pxRect(ctx, 16, 44, 16, 2, dressShade);
+        pxRect(ctx, 19, 41, 1, 5, dressShade);
+        pxRect(ctx, 24, 41, 1, 5, dressShade);
+        pxRect(ctx, 28, 41, 1, 5, dressShade);
+
+        // Fluffy Collar
+        pxEllipse(ctx, 20, 34, 3.5, 2.2, dressFur);
+        pxEllipse(ctx, 28, 34, 3.5, 2.2, dressFur);
+        pxRect(ctx, 18, 35, 12, 1, dressShade);
+
+        // Sleeves & Clasped Hands in front
+        pxRect(ctx, 16, 35, 3, 6, dressBase);
+        pxRect(ctx, 29, 35, 3, 6, dressBase);
+        pxRect(ctx, 21, 39, 6, 3, skin);
+        pxRect(ctx, 23, 39, 1, 3, skinShadow);
+
+        // 5. Chibi Face
+        pxEllipse(ctx, 24, 25, 8.5, 7.2, skin);
+        pxRect(ctx, 17, 30, 14, 2, skinShadow);
+
+        // Soft Air Bangs Framing Forehead
+        pxRect(ctx, 16, 17, 16, 4, hairDark);
+        pxRect(ctx, 17, 17, 14, 3, hairMid);
+        // Bang wisps
+        pxRect(ctx, 16, 21, 2, 4, hairDark);
+        pxRect(ctx, 19, 21, 2, 2, hairDark);
+        pxRect(ctx, 23, 21, 2, 3, hairDark);
+        pxRect(ctx, 27, 21, 2, 2, hairDark);
+        pxRect(ctx, 30, 21, 2, 4, hairDark);
+
+        // Eyes & Expression
+        if (!heartstruck) {
+          // Big sparkling dark brown eyes
+          pxRect(ctx, 18, 24, 3, 4, "#2b1610");
+          pxRect(ctx, 27, 24, 3, 4, "#2b1610");
+          // White catchlights
+          pxRect(ctx, 18, 24, 1, 1, "#ffffff");
+          pxRect(ctx, 27, 24, 1, 1, "#ffffff");
+          pxRect(ctx, 20, 27, 1, 1, "#b87a56");
+          pxRect(ctx, 29, 27, 1, 1, "#b87a56");
+          // Soft blush
+          pxRect(ctx, 16, 28, 3, 1, blush);
+          pxRect(ctx, 29, 28, 3, 1, blush);
+          // Sweet smile
+          pxRect(ctx, 23, 29, 2, 1, "#c96a63");
+          pxRect(ctx, 22, 28, 1, 1, "#c96a63");
+          pxRect(ctx, 25, 28, 1, 1, "#c96a63");
+        } else {
+          // Heartstruck / Starry Heart Eyes + Deep Rosy Blush
+          // Left mini heart eye
+          pxRect(ctx, 18, 24, 1, 1, "#ff2e63");
+          pxRect(ctx, 20, 24, 1, 1, "#ff2e63");
+          pxRect(ctx, 18, 25, 3, 2, "#ff2e63");
+          pxRect(ctx, 19, 27, 1, 1, "#ff2e63");
+          // Right mini heart eye
+          pxRect(ctx, 27, 24, 1, 1, "#ff2e63");
+          pxRect(ctx, 29, 24, 1, 1, "#ff2e63");
+          pxRect(ctx, 27, 25, 3, 2, "#ff2e63");
+          pxRect(ctx, 28, 27, 1, 1, "#ff2e63");
+          // Deep double blush
+          pxRect(ctx, 16, 28, 4, 2, blush);
+          pxRect(ctx, 28, 28, 4, 2, blush);
+          // Happy open 'o' / 'w' mouth
+          pxRect(ctx, 23, 29, 2, 2, "#e05365");
+        }
+
+        // Crisp dark brown pixel outline
+        addDarkOutline(ctx, 48, 64, "#3b2018");
+        return canvas;
+      }
+
+      /* --------------------------------------------------------------------------
+         SPRITE 2: BOY ARCHER FULL-BODY CHIBI SPRITE (56x64)
+         Heather-gray hoodie hood up, messy dark brown bangs, winking expression,
+         black T-shirt over gray/black striped long sleeves, loose black pants with
+         two white drawstrings, gray/white sneakers, wooden bow + pink heart arrow
+         -------------------------------------------------------------------------- */
+      function buildBoyArcherSprite(hasArrow = true, drawPull = 0) {
+        const { canvas, ctx } = createOffscreenCanvas(56, 64);
+
+        const hoodBase = "#bab7bc";
+        const hoodLight = "#dedbe0";
+        const hoodShade = "#8c8890";
+        const hairDark = "#331a12";
+        const hairMid = "#542e20";
+        const skin = "#ffe2cf";
+        const skinShadow = "#f0bda1";
+        const shirtBlack = "#232126";
+        const shirtShade = "#161518";
+        const stripeGray = "#66636e";
+        const stripeDark = "#2d2b33";
+        const bowWood = "#9c5a32";
+        const bowLight = "#c97d4d";
+
+        // 1. Loose Black Pants with Wide Stance & Two White Drawstrings
+        // Left pant leg
+        pxRect(ctx, 14, 42, 7, 11, shirtBlack);
+        pxRect(ctx, 13, 47, 7, 6, shirtBlack);
+        pxRect(ctx, 14, 42, 2, 10, shirtShade);
+        // Right pant leg
+        pxRect(ctx, 24, 42, 7, 11, shirtBlack);
+        pxRect(ctx, 25, 47, 7, 6, shirtBlack);
+        pxRect(ctx, 29, 43, 2, 10, shirtShade);
+
+        // Gray & White Sneakers
+        pxRect(ctx, 12, 53, 8, 4, "#8e8b94");
+        pxRect(ctx, 12, 55, 8, 2, "#f5f4f7");
+        pxRect(ctx, 25, 53, 8, 4, "#8e8b94");
+        pxRect(ctx, 25, 55, 8, 2, "#f5f4f7");
+
+        // 2. Torso: Black T-shirt + Gray Hoodie Vest/Collar + Two White Drawstrings
+        pxRect(ctx, 15, 31, 15, 12, shirtBlack);
+        // Gray hoodie open front/lapels
+        pxRect(ctx, 15, 31, 3, 9, hoodBase);
+        pxRect(ctx, 27, 31, 3, 9, hoodBase);
+        pxRect(ctx, 15, 31, 1, 9, hoodShade);
+        // Two crisp white waist drawstrings!
+        pxRect(ctx, 20, 41, 1, 5, "#ffffff");
+        pxRect(ctx, 23, 41, 1, 5, "#ffffff");
+
+        // 3. Gray Hoodie Hood Pulled Up Over Head
+        pxEllipse(ctx, 21, 20, 12.5, 11.5, hoodBase);
+        pxEllipse(ctx, 20, 18, 10.5, 9.0, hoodLight);
+        pxEllipse(ctx, 22, 21, 10.5, 9.5, hoodBase);
+        // Hood inner shadow rim
+        pxEllipse(ctx, 23, 21, 9.0, 8.0, hoodShade);
+
+        // 4. Messy Dark Brown Hair & Bangs Inside Hood
+        pxEllipse(ctx, 23, 19, 8.2, 6.8, hairDark);
+        pxEllipse(ctx, 23, 18, 6.8, 5.2, hairMid);
+        // Fluffy bangs
+        pxRect(ctx, 16, 19, 14, 3, hairDark);
+        pxRect(ctx, 17, 22, 2, 3, hairDark);
+        pxRect(ctx, 21, 22, 2, 2, hairDark);
+        pxRect(ctx, 25, 22, 2, 3, hairDark);
+        pxRect(ctx, 29, 21, 2, 3, hairDark);
+
+        // 5. Boy Face (Playful Wink Aiming Right)
+        pxEllipse(ctx, 24, 25, 7.5, 5.8, skin);
+        pxRect(ctx, 18, 29, 12, 1, skinShadow);
+        // Left eye: playful closed wink line '-'
+        pxRect(ctx, 19, 25, 3, 1, "#2b1610");
+        // Right eye: focused dark brown eye with catchlight
+        pxRect(ctx, 27, 24, 3, 3, "#2b1610");
+        pxRect(ctx, 27, 24, 1, 1, "#ffffff");
+        // Soft blush & cute determined mouth
+        pxRect(ctx, 18, 27, 2, 1, "#f28d96");
+        pxRect(ctx, 29, 27, 2, 1, "#f28d96");
+        pxRect(ctx, 24, 28, 2, 1, "#c96a63");
+
+        // 6. Extended Right Arm (Holding Bow Forward) & Left Drawing Arm (Striped Sleeves)
+        // Extended arm reaching right to x=39
+        for (let x = 27; x <= 38; x++) {
+          const col = (x % 3 === 0) ? stripeGray : stripeDark;
+          pxRect(ctx, x, 31, 1, 4, col);
+        }
+        pxRect(ctx, 38, 31, 3, 3, skin); // Front hand gripping bow
+
+        // Drawing arm reaching back/chest (shifts slightly left with drawPull)
+        const pullX = 24 - drawPull;
+        for (let x = 14; x <= pullX; x++) {
+          const col = (x % 3 === 0) ? stripeGray : stripeDark;
+          pxRect(ctx, x, 31, 1, 4, col);
+        }
+        pxRect(ctx, pullX, 31, 3, 3, skin); // Drawing hand
+
+        // 7. Curved Wooden Bow (at x=39..42)
+        pxRect(ctx, 37, 22, 2, 2, bowWood);
+        pxRect(ctx, 39, 24, 2, 3, bowLight);
+        pxRect(ctx, 40, 27, 2, 10, bowWood);
+        pxRect(ctx, 40, 29, 1, 6, bowLight);
+        pxRect(ctx, 39, 37, 2, 3, bowLight);
+        pxRect(ctx, 37, 40, 2, 2, bowWood);
+
+        // Bowstring (from top tip (37,23) -> drawing hand (pullX+1,32) -> bottom tip (37,41))
+        ctx.fillStyle = "#efe6d8";
+        for (let t = 0; t <= 1; t += 0.08) {
+          const sx1 = Math.round(37 + (pullX + 1 - 37) * t);
+          const sy1 = Math.round(23 + (32 - 23) * t);
+          ctx.fillRect(sx1, sy1, 1, 1);
+
+          const sx2 = Math.round(37 + (pullX + 1 - 37) * t);
+          const sy2 = Math.round(41 + (32 - 41) * t);
+          ctx.fillRect(sx2, sy2, 1, 1);
+        }
+
+        // 8. Nocked Pink Heart Arrow (when loaded)
+        if (hasArrow) {
+          const shaftStart = pullX + 2;
+          const shaftEnd = 46 - drawPull;
+          pxRect(ctx, shaftStart, 32, shaftEnd - shaftStart, 1, "#e8c396");
+          // Pink Pixel Heart Tip
+          const hx = shaftEnd;
+          pxRect(ctx, hx, 30, 2, 1, "#ff6e9f");
+          pxRect(ctx, hx + 3, 30, 2, 1, "#ff6e9f");
+          pxRect(ctx, hx - 1, 31, 7, 2, "#ff6e9f");
+          pxRect(ctx, hx, 33, 5, 1, "#ff4785");
+          pxRect(ctx, hx + 1, 34, 3, 1, "#ff4785");
+          pxRect(ctx, hx + 2, 35, 1, 1, "#ff4785");
+          // Specular highlight on heart tip
+          pxRect(ctx, hx, 31, 1, 1, "#ffd1e1");
+        }
+
+        addDarkOutline(ctx, 56, 64, "#3b2018");
+        return canvas;
+      }
+
+      /* --------------------------------------------------------------------------
+         SPRITE 3: BOY PORTRAITS (48x48) — WINK & PUCKERED KISS
+         -------------------------------------------------------------------------- */
+      function buildBoyPortrait(mode = "wink") {
+        const { canvas, ctx } = createOffscreenCanvas(48, 48);
+
+        const hoodBase = "#bab7bc";
+        const hoodLight = "#dedbe0";
+        const hoodShade = "#8c8890";
+        const hairDark = "#331a12";
+        const hairMid = "#542e20";
+        const skin = "#ffe2cf";
+        const skinShadow = "#f0bda1";
+
+        // Shoulders (Black tee + striped sleeves)
+        pxRect(ctx, 10, 38, 28, 10, "#232126");
+        pxRect(ctx, 10, 38, 4, 10, "#66636e");
+        pxRect(ctx, 34, 38, 4, 10, "#66636e");
+        pxRect(ctx, 10, 41, 4, 2, "#2d2b33");
+        pxRect(ctx, 34, 41, 4, 2, "#2d2b33");
+        pxRect(ctx, 10, 45, 4, 2, "#2d2b33");
+        pxRect(ctx, 34, 45, 4, 2, "#2d2b33");
+
+        // Gray Hoodie Hood framing head
+        pxEllipse(ctx, 24, 22, 16, 15, hoodBase);
+        pxEllipse(ctx, 23, 19, 14, 12, hoodLight);
+        pxEllipse(ctx, 24, 23, 13, 12, hoodShade);
+
+        // Fluffy Dark Brown Hair
+        pxEllipse(ctx, 24, 19, 11.5, 9.5, hairDark);
+        pxEllipse(ctx, 24, 17, 9.5, 7.2, hairMid);
+        pxRect(ctx, 14, 19, 20, 4, hairDark);
+        pxRect(ctx, 15, 23, 2, 4, hairDark);
+        pxRect(ctx, 19, 23, 2, 3, hairDark);
+        pxRect(ctx, 24, 23, 2, 4, hairDark);
+        pxRect(ctx, 29, 23, 2, 3, hairDark);
+        pxRect(ctx, 32, 22, 2, 4, hairDark);
+
+        // Chibi Face
+        pxEllipse(ctx, 24, 28, 10.5, 8.5, skin);
+        pxRect(ctx, 16, 35, 16, 2, skinShadow);
+
+        if (mode === "wink") {
+          // Left eye: playful '^' / arched wink
+          pxRect(ctx, 17, 27, 4, 1, "#2b1610");
+          pxRect(ctx, 18, 26, 2, 1, "#2b1610");
+          // Right eye: big dark brown sparkling eye
+          pxRect(ctx, 27, 25, 4, 4, "#2b1610");
+          pxRect(ctx, 27, 25, 1, 1, "#ffffff");
+          pxRect(ctx, 29, 28, 1, 1, "#b87a56");
+          // Rosy cheeks
+          pxRect(ctx, 15, 30, 3, 2, "#f48f96");
+          pxRect(ctx, 30, 30, 3, 2, "#f48f96");
+          // Cheeky smirk
+          pxRect(ctx, 22, 32, 4, 1, "#c96a63");
+          pxRect(ctx, 26, 31, 1, 1, "#c96a63");
+          // Cute finger-gun / hand gesture on bottom right + floating mini heart
+          pxRect(ctx, 31, 35, 6, 4, skin);
+          pxRect(ctx, 35, 34, 4, 2, skin);
+          // Floating pink heart
+          pxRect(ctx, 38, 14, 2, 1, "#ff5c8a");
+          pxRect(ctx, 41, 14, 2, 1, "#ff5c8a");
+          pxRect(ctx, 37, 15, 7, 2, "#ff5c8a");
+          pxRect(ctx, 38, 17, 5, 1, "#ff5c8a");
+          pxRect(ctx, 39, 18, 3, 1, "#ff5c8a");
+          pxRect(ctx, 40, 19, 1, 1, "#ff5c8a");
+        } else {
+          // Puckered Kiss Mode: Both eyes squeezed happily shut '> <'
+          pxRect(ctx, 17, 26, 3, 1, "#2b1610");
+          pxRect(ctx, 19, 27, 2, 1, "#2b1610");
+          pxRect(ctx, 17, 28, 3, 1, "#2b1610");
+
+          pxRect(ctx, 28, 26, 3, 1, "#2b1610");
+          pxRect(ctx, 27, 27, 2, 1, "#2b1610");
+          pxRect(ctx, 28, 28, 3, 1, "#2b1610");
+
+          // Deep rosy cheeks
+          pxRect(ctx, 14, 30, 4, 2, "#ff758f");
+          pxRect(ctx, 30, 30, 4, 2, "#ff758f");
+
+          // Cute puckered pink lips ('3')
+          pxRect(ctx, 23, 31, 3, 1, "#ff477e");
+          pxRect(ctx, 24, 32, 2, 1, "#ff477e");
+          pxRect(ctx, 23, 33, 3, 1, "#ff477e");
+
+          // Big floating red kiss heart on right
+          pxRect(ctx, 35, 22, 3, 1, "#ff2a55");
+          pxRect(ctx, 39, 22, 3, 1, "#ff2a55");
+          pxRect(ctx, 34, 23, 9, 3, "#ff2a55");
+          pxRect(ctx, 35, 26, 7, 2, "#ff2a55");
+          pxRect(ctx, 36, 28, 5, 1, "#ff2a55");
+          pxRect(ctx, 37, 29, 3, 1, "#ff2a55");
+          pxRect(ctx, 38, 30, 1, 1, "#ff2a55");
+          pxRect(ctx, 35, 23, 1, 1, "#ffb3c6");
+        }
+
+        addDarkOutline(ctx, 48, 48, "#3b2018");
+        return canvas;
+      }
+
+      /* --------------------------------------------------------------------------
+         SPRITE 4: PIXEL BOMB ICON (40x40) & HEART ICONS (32x32)
+         -------------------------------------------------------------------------- */
+      function buildBombSprite() {
+        const { canvas, ctx } = createOffscreenCanvas(40, 40);
+        // Bomb cap
+        pxRect(ctx, 17, 11, 6, 3, "#4d4b57");
+        // Round iron body
+        pxEllipse(ctx, 20, 23, 10, 10, "#23222b");
+        pxEllipse(ctx, 18, 21, 7, 7, "#343240");
+        // Specular highlight
+        pxRect(ctx, 14, 17, 2, 3, "#6b687d");
+        // Glowing red core
+        pxRect(ctx, 18, 23, 4, 4, "#ff2e4c");
+        pxRect(ctx, 19, 24, 2, 2, "#ffd166");
+        // Fuse cord
+        pxRect(ctx, 19, 8, 2, 3, "#d9a773");
+        pxRect(ctx, 21, 7, 3, 2, "#d9a773");
+        // Sparkling fuse fire & floating sparks
+        pxRect(ctx, 23, 5, 4, 4, "#ff6b1a");
+        pxRect(ctx, 24, 6, 2, 2, "#fff04d");
+        pxRect(ctx, 11, 10, 2, 2, "#ff3b5c");
+        pxRect(ctx, 29, 11, 2, 2, "#ffd147");
+        pxRect(ctx, 9, 28, 2, 2, "#ff7b29");
+        pxRect(ctx, 30, 27, 2, 2, "#ff3b5c");
+
+        addDarkOutline(ctx, 40, 40, "#141118");
+        return canvas;
+      }
+
+      function buildRedHeartIcon(size = 32) {
+        const { canvas, ctx } = createOffscreenCanvas(size, size);
+        const rows = [
+          "....RRRR....RRRR....",
+          "..RRRRRRRRRRRRRRRR..",
+          ".RRRRLLRRRRRRRRRRRR.",
+          "RRRRLLRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRRRRRRRDD",
+          ".RRRRRRRRRRRRRRRRDD.",
+          "..RRRRRRRRRRRRRRDD..",
+          "...RRRRRRRRRRRRDD...",
+          "....RRRRRRRRRRDD....",
+          ".....RRRRRRRRDD.....",
+          "......RRRRRRDD......",
+          ".......RRRRDD.......",
+          "........RRDD........",
+          ".........RD........."
+        ];
+        const pal = { R: "#ff2e55", L: "#ffb3c6", D: "#b81435" };
+        const ox = Math.floor((size - 20) / 2);
+        const oy = Math.floor((size - 16) / 2);
+        drawPixels(ctx, rows, pal, ox, oy);
+        addDarkOutline(ctx, size, size, "#4a1520");
+        return canvas;
+      }
+
+      function buildGrayCrackedHeartIcon(size = 32) {
+        const { canvas, ctx } = createOffscreenCanvas(size, size);
+        const rows = [
+          "....GGGG....GGGG....",
+          "..GGGGGGGG.GGGGGGG..",
+          ".GGGGLLGGG..GGGGGGG.",
+          "GGGGLLGGG..GGGGGGGGG",
+          "GGGGGGGG..GGGGGGGGGG",
+          "GGGGGGGGG..GGGGGGGGG",
+          "GGGGGGGG..GGGGGGGGDD",
+          ".GGGGGG..GGGGGGGGDD.",
+          "..GGGG..GGGGGGGGDD..",
+          "...GGGG..GGGGGGDD...",
+          "....GGGG..GGGGDD....",
+          ".....GGG..GGGDD.....",
+          "......GG..GGDD......",
+          ".......G..GDD.......",
+          "........GGDD........",
+          ".........GD........."
+        ];
+        const pal = { G: "#96939e", L: "#d4d1db", D: "#5e5b66" };
+        const ox = Math.floor((size - 20) / 2);
+        const oy = Math.floor((size - 16) / 2);
+        drawPixels(ctx, rows, pal, ox, oy);
+        addDarkOutline(ctx, size, size, "#2f2d36");
+        return canvas;
+      }
+
+      function buildHudHeart(filled = true) {
+        const { canvas, ctx } = createOffscreenCanvas(16, 16);
+        const rows = [
+          "..RR..RR..",
+          ".RRRRRRRR.",
+          "RRLRRRRRRR",
+          "RRRRRRRRRR",
+          ".RRRRRRRR.",
+          "..RRRRRR..",
+          "...RRRR...",
+          "....RR...."
+        ];
+        drawPixels(ctx, rows, { R: filled ? "#ff2e55" : "#888", L: "#ffadc0" }, 3, 4);
+        addDarkOutline(ctx, 16, 16, "#4a1520");
+        return canvas;
+      }
+
+      function buildSoundIcon(muted = false) {
+        const { canvas, ctx } = createOffscreenCanvas(16, 16);
+        const rows = muted
+          ? [
+              ".....SS.........",
+              "....SSS.........",
+              "..SSSSS..X...X..",
+              "..SSSSS...X.X...",
+              "..SSSSS....X....",
+              "..SSSSS...X.X...",
+              "....SSS..X...X..",
+              ".....SS........."
+            ]
+          : [
+              ".....SS....W....",
+              "....SSS..W..W...",
+              "..SSSSS..W..W...",
+              "..SSSSS..W..W...",
+              "..SSSSS..W..W...",
+              "..SSSSS..W..W...",
+              "....SSS..W..W...",
+              ".....SS....W...."
+            ];
+        drawPixels(ctx, rows, { S: "#4a2511", W: "#e07020", X: "#d92626" }, 0, 4);
+        return canvas;
+      }
+
+      // Bake all sprites once at startup
+      const SPRITES = {
+        girlIdle: buildGirlSprite(false),
+        girlLove: buildGirlSprite(true),
+        boyAim0: buildBoyArcherSprite(true, 0),
+        boyAim1: buildBoyArcherSprite(true, 2),
+        boyShot: buildBoyArcherSprite(false, 0),
+        boyWink: buildBoyPortrait("wink"),
+        boyKiss: buildBoyPortrait("kiss"),
+        bomb: buildBombSprite(),
+        redHeart: buildRedHeartIcon(32),
+        grayHeart: buildGrayCrackedHeartIcon(32),
+        hudHeart: buildHudHeart(true),
+        soundOn: buildSoundIcon(false),
+        soundOff: buildSoundIcon(true)
+      };
+
+      // Populate UI Canvas Icons
+      function blitToCanvas(targetId, sourceCanvas) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const ctx = el.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, el.width, el.height);
+        ctx.drawImage(sourceCanvas, 0, 0, el.width, el.height);
+      }
+
+      blitToCanvas("hud-heart-left", SPRITES.hudHeart);
+      blitToCanvas("hud-heart-right", SPRITES.hudHeart);
+      blitToCanvas("sound-icon", SPRITES.soundOn);
+      blitToCanvas("wink-portrait-canvas", SPRITES.boyWink);
+      blitToCanvas("kiss-portrait-canvas", SPRITES.boyKiss);
+      blitToCanvas("bomb-portrait-canvas", SPRITES.bomb);
+      blitToCanvas("icon-red-heart", SPRITES.redHeart);
+      blitToCanvas("icon-gray-heart-slot", SPRITES.grayHeart);
+      blitToCanvas("icon-gray-heart-floating", SPRITES.grayHeart);
+
+      /* --------------------------------------------------------------------------
+         3. GAME STATE & SCENE MANAGEMENT
+         -------------------------------------------------------------------------- */
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d");
+
+      const ui = {
+        hintPill: document.getElementById("hint-pill"),
+        affectionFill: document.getElementById("affection-fill"),
+        soundBtn: document.getElementById("sound-btn"),
+        choiceModal: document.getElementById("choice-modal"),
+        boomModal: document.getElementById("boom-modal"),
+        loveModal: document.getElementById("love-modal"),
+        btnRedHeart: document.getElementById("btn-red-heart"),
+        btnGrayHeartSlot: document.getElementById("btn-gray-heart-slot"),
+        runawayGrayBtn: document.getElementById("runaway-gray-btn"),
+        btnRechoose: document.getElementById("btn-rechoose"),
+        btnReplay: document.getElementById("btn-replay")
+      };
+
+      const STATE = {
+        AIM: "AIM",
+        CHARGING: "CHARGING",
+        FLYING: "FLYING",
+        HEARTSTRUCK: "HEARTSTRUCK",
+        CHOICE: "CHOICE",
+        BOOM: "BOOM",
+        LOVE: "LOVE"
+      };
+
+      let gameState = STATE.AIM;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let time = 0;
+      let stateTimer = 0;
+      let shakeTimer = 0;
+      let grayChaseCount = 0;
+
+      // Ambient Scene Elements
+      const clouds = [
+        { x: 0.18, y: 0.17, w: 68, h: 18, speed: 6 },
+        { x: 0.72, y: 0.26, w: 54, h: 15, speed: 4.5 },
+        { x: 0.45, y: 0.12, w: 46, h: 13, speed: 5.2 }
+      ];
+
+      const fireflies = Array.from({ length: 18 }, (_, i) => ({
+        x: (i * 0.173) % 1,
+        y: 0.22 + ((i * 0.291) % 0.45),
+        phase: i * 1.1
+      }));
+
+      const wildflowers = Array.from({ length: 22 }, (_, i) => ({
+        x: (i * 0.137 + 0.05) % 0.94 + 0.03,
+        y: 0.69 + ((i * 0.193) % 0.26),
+        color: ["#ff7aa2", "#ffd447", "#ffffff", "#ff9ebb"][i % 4]
+      }));
+
+      // Active Flying Arrow & Particles
+      let arrow = null;
+      let particles = [];
+      let celebrationHearts = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        ctx.imageSmoothingEnabled = false;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function getCharacterLayout() {
+        const scale = Math.max(2.6, Math.min(4.2, Math.min(width / 115, height / 210)));
+        const groundY = height * 0.74;
+        const boyW = 56 * scale;
+        const boyH = 64 * scale;
+        const girlW = 48 * scale;
+        const girlH = 64 * scale;
+
+        const boyX = width * 0.24 - boyW * 0.5;
+        const boyY = groundY - boyH;
+
+        const girlX = width * 0.76 - girlW * 0.5;
+        const girlY = groundY - girlH;
+
+        return { scale, groundY, boyX, boyY, boyW, boyH, girlX, girlY, girlW, girlH };
+      }
+
+      function spawnHeartBurst(x, y, count = 18, palette = ["#ff2e55", "#ff6e9f", "#ffb3c6", "#ffd147"]) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const speed = 45 + Math.random() * 115;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 35,
+            size: 10 + Math.floor(Math.random() * 8),
+            life: 1.0,
+            decay: 0.7 + Math.random() * 0.5,
+            color: palette[i % palette.length],
+            isHeart: i % 3 !== 0
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------------
+         4. GAMEPLAY FLOW TRANSITIONS
+         -------------------------------------------------------------------------- */
+      function resetGame() {
+        gameState = STATE.AIM;
+        stateTimer = 0;
+        shakeTimer = 0;
+        grayChaseCount = 0;
+        arrow = null;
+        particles = [];
+        celebrationHearts = [];
+
+        ui.affectionFill.style.width = "18%";
+        ui.hintPill.style.opacity = "1";
+        ui.hintPill.textContent = "轻点或按住松手，射出爱心箭 💘";
+
+        ui.choiceModal.classList.remove("active");
+        ui.boomModal.classList.remove("active");
+        ui.loveModal.classList.remove("active");
+        ui.runawayGrayBtn.classList.remove("visible");
+        ui.btnGrayHeartSlot.style.visibility = "visible";
+      }
+
+      function startCharging() {
+        if (gameState !== STATE.AIM) return;
+        audio.ensureContext();
+        audio.startGentleBgm();
+        audio.playBowDraw();
+        gameState = STATE.CHARGING;
+        stateTimer = 0;
+      }
+
+      function releaseArrow() {
+        if (gameState !== STATE.AIM && gameState !== STATE.CHARGING) return;
+        audio.ensureContext();
+        audio.startGentleBgm();
+        audio.playArrowShoot();
+
+        const layout = getCharacterLayout();
+        gameState = STATE.FLYING;
+        stateTimer = 0;
+        ui.hintPill.style.opacity = "0";
+
+        const startX = layout.boyX + layout.boyW * 0.78;
+        const startY = layout.boyY + layout.boyH * 0.50;
+        const targetX = layout.girlX + layout.girlW * 0.45;
+        const targetY = layout.girlY + layout.girlH * 0.46;
+
+        arrow = {
+          x: startX,
+          y: startY,
+          startX,
+          startY,
+          targetX,
+          targetY,
+          progress: 0,
+          duration: 0.52
+        };
+      }
+
+      function onArrowHitGirl() {
+        gameState = STATE.HEARTSTRUCK;
+        stateTimer = 0;
+        arrow = null;
+
+        const layout = getCharacterLayout();
+        const hitX = layout.girlX + layout.girlW * 0.5;
+        const hitY = layout.girlY + layout.girlH * 0.35;
+
+        spawnHeartBurst(hitX, hitY, 26);
+        audio.playHeartHit();
+        setTimeout(() => audio.playHeartbeat(), 380);
+        setTimeout(() => audio.playHeartbeat(), 1050);
+
+        ui.affectionFill.style.width = "100%";
+      }
+
+      function openChoiceDialog() {
+        gameState = STATE.CHOICE;
+        stateTimer = 0;
+        grayChaseCount = 0;
+        ui.runawayGrayBtn.classList.remove("visible");
+        ui.btnGrayHeartSlot.style.visibility = "visible";
+        ui.choiceModal.classList.add("active");
+      }
+
+      function handleGrayHeartTap(e) {
+        e.stopPropagation();
+        grayChaseCount++;
+
+        const btnRect = (grayChaseCount === 1 ? ui.btnGrayHeartSlot : ui.runawayGrayBtn).getBoundingClientRect();
+        const cx = btnRect.left + btnRect.width / 2;
+        const cy = btnRect.top + btnRect.height / 2;
+
+        if (grayChaseCount >= 3) {
+          // 3rd tap -> Trigger BOOM!!
+          ui.runawayGrayBtn.classList.remove("visible");
+          ui.choiceModal.classList.remove("active");
+          gameState = STATE.BOOM;
+          shakeTimer = 0.55;
+          spawnHeartBurst(cx, cy, 34, ["#ff2e2e", "#ff8c1a", "#ffd447", "#4a2511"]);
+          audio.playExplosion();
+          ui.boomModal.classList.add("active");
+          return;
+        }
+
+        // Dodge to a new safe random position across the mobile screen
+        audio.playDodge();
+        spawnHeartBurst(cx, cy, 10, ["#b5b2b8", "#ffffff", "#8c8890"]);
+
+        ui.btnGrayHeartSlot.style.visibility = "hidden";
+        ui.runawayGrayBtn.classList.add("visible");
+
+        const btnW = 80;
+        const btnH = 72;
+        const safeTop = 76;
+        const safeBottom = height - btnH - 28;
+        const safeLeft = 18;
+        const safeRight = width - btnW - 18;
+
+        let nextX = safeLeft + Math.random() * Math.max(10, safeRight - safeLeft);
+        let nextY = safeTop + Math.random() * Math.max(10, safeBottom - safeTop);
+
+        // Ensure it jumps a noticeable distance from current spot
+        if (Math.hypot(nextX - btnRect.left, nextY - btnRect.top) < 110) {
+          nextX = btnRect.left < width / 2 ? safeRight - 10 : safeLeft + 10;
+          nextY = btnRect.top < height / 2 ? safeBottom - 20 : safeTop + 20;
+        }
+
+        ui.runawayGrayBtn.style.left = `${Math.round(nextX)}px`;
+        ui.runawayGrayBtn.style.top = `${Math.round(nextY)}px`;
+      }
+
+      function handleRedHeartTap(e) {
+        e.stopPropagation();
+        ui.runawayGrayBtn.classList.remove("visible");
+        ui.choiceModal.classList.remove("active");
+        gameState = STATE.LOVE;
+        stateTimer = 0;
+
+        audio.playLoveVictory();
+        spawnHeartBurst(width * 0.5, height * 0.45, 32);
+        ui.loveModal.classList.add("active");
+
+        // Spawn continuous celebratory falling/floating pixel hearts
+        celebrationHearts = Array.from({ length: 28 }, (_, i) => ({
+          x: Math.random() * width,
+          y: height + Math.random() * height * 0.6,
+          vy: -(55 + Math.random() * 85),
+          sway: Math.random() * Math.PI * 2,
+          size: 12 + (i % 3) * 6,
+          color: ["#ff2e63", "#ff6e9f", "#ff9ebb", "#ffd147"][i % 4]
+        }));
+      }
+
+      /* --------------------------------------------------------------------------
+         5. INPUT BINDINGS (TOUCH + MOUSE)
+         -------------------------------------------------------------------------- */
+      canvas.addEventListener("pointerdown", (e) => {
+        if (gameState === STATE.AIM) {
+          startCharging();
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (gameState === STATE.CHARGING) {
+          releaseArrow();
+        }
+      });
+
+      ui.btnGrayHeartSlot.addEventListener("click", handleGrayHeartTap);
+      ui.runawayGrayBtn.addEventListener("click", handleGrayHeartTap);
+      ui.btnRedHeart.addEventListener("click", handleRedHeartTap);
+
+      ui.btnRechoose.addEventListener("click", () => {
+        ui.boomModal.classList.remove("active");
+        openChoiceDialog();
+      });
+
+      ui.btnReplay.addEventListener("click", () => {
+        resetGame();
+      });
+
+      ui.soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const muted = audio.toggleMute();
+        blitToCanvas("sound-icon", muted ? SPRITES.soundOff : SPRITES.soundOn);
+      });
+
+      /* --------------------------------------------------------------------------
+         6. PIXEL SCENE RENDERING LOOP (60 FPS)
+         -------------------------------------------------------------------------- */
+      function drawPixelHeartShape(ctx, cx, cy, size, color) {
+        const s = Math.max(2, Math.floor(size / 5));
+        const x = Math.round(cx - s * 2.5);
+        const y = Math.round(cy - s * 2);
+        ctx.fillStyle = color;
+        ctx.fillRect(x + s, y, s, s);
+        ctx.fillRect(x + s * 3, y, s, s);
+        ctx.fillRect(x, y + s, s * 5, s);
+        ctx.fillRect(x + s, y + s * 2, s * 3, s);
+        ctx.fillRect(x + s * 2, y + s * 3, s, s);
+      }
+
+      function renderBackground(dt) {
+        const horizonY = Math.round(height * 0.66);
+
+        // Stardew Twilight Sky Bands (Crisp stepped gradient)
+        const bands = [
+          { stop: 0.00, color: "#262e49" },
+          { stop: 0.24, color: "#363554" },
+          { stop: 0.44, color: "#4e405e" },
+          { stop: 0.62, color: "#734e5e" },
+          { stop: 0.80, color: "#9c6b4e" },
+          { stop: 0.92, color: "#b58258" }
+        ];
+
+        for (let i = 0; i < bands.length; i++) {
+          const y0 = Math.round(horizonY * bands[i].stop);
+          const y1 = i + 1 < bands.length ? Math.round(horizonY * bands[i + 1].stop) : horizonY;
+          ctx.fillStyle = bands[i].color;
+          ctx.fillRect(0, y0, width, y1 - y0 + 1);
+        }
+
+        // Twinkling Stars / Fireflies
+        for (const f of fireflies) {
+          const blink = Math.sin(time * 2.4 + f.phase);
+          if (blink > -0.2) {
+            const alpha = (blink + 0.2) / 1.2;
+            ctx.fillStyle = `rgba(255, 242, 166, ${alpha.toFixed(2)})`;
+            const px = Math.round(f.x * width);
+            const py = Math.round(f.y * height);
+            ctx.fillRect(px, py, 3, 3);
+          }
+        }
+
+        // Pixel Drifting Clouds
+        for (const c of clouds) {
+          c.x += (c.speed * dt) / width;
+          if (c.x > 1.15) c.x = -0.2;
+          const cx = Math.round(c.x * width);
+          const cy = Math.round(c.y * height);
+          ctx.fillStyle = "rgba(184, 152, 144, 0.55)";
+          ctx.fillRect(cx, cy, c.w, c.h);
+          ctx.fillRect(cx + 10, cy - 7, c.w - 20, 7);
+          ctx.fillStyle = "rgba(225, 196, 182, 0.45)";
+          ctx.fillRect(cx + 12, cy - 5, c.w - 24, 4);
+        }
+
+        // Distant Pixel Treeline Silhouette
+        ctx.fillStyle = "#264718";
+        for (let x = 0; x < width; x += 18) {
+          const hTree = 16 + ((x * 7) % 14);
+          ctx.fillRect(x, horizonY - hTree, 19, hTree);
+          ctx.fillRect(x + 4, horizonY - hTree - 5, 11, 5);
+        }
+
+        // Stardew Green Meadow
+        ctx.fillStyle = "#36681c";
+        ctx.fillRect(0, horizonY, width, height - horizonY);
+
+        // Meadow Grass Shading Strips
+        ctx.fillStyle = "#2e5917";
+        ctx.fillRect(0, horizonY, width, 10);
+        ctx.fillRect(0, Math.round(height * 0.84), width, Math.round(height * 0.16));
+
+        // Wooden Ranch Fence Along Horizon
+        const fenceY = horizonY - 12;
+        ctx.fillStyle = "#7a4421";
+        ctx.fillRect(0, fenceY + 3, width, 3);
+        ctx.fillRect(0, fenceY + 9, width, 3);
+        for (let fx = 8; fx < width; fx += 28) {
+          ctx.fillStyle = "#5c3116";
+          ctx.fillRect(fx, fenceY - 2, 5, 16);
+          ctx.fillStyle = "#96562b";
+          ctx.fillRect(fx + 1, fenceY - 2, 2, 15);
+        }
+
+        // Tiny '+' Pixel Wildflowers in Grass
+        for (const fl of wildflowers) {
+          const fx = Math.round(fl.x * width);
+          const fy = Math.round(fl.y * height);
+          ctx.fillStyle = fl.color;
+          ctx.fillRect(fx, fy - 2, 2, 6);
+          ctx.fillRect(fx - 2, fy, 6, 2);
+          ctx.fillStyle = "#fff8d6";
+          ctx.fillRect(fx, fy, 2, 2);
+        }
+      }
+
+      function renderCharactersAndEffects(dt) {
+        const layout = getCharacterLayout();
+        const bob = Math.round(Math.sin(time * 3.2) * 2);
+
+        // Ground Contact Shadows
+        ctx.fillStyle = "rgba(22, 42, 12, 0.45)";
+        ctx.fillRect(Math.round(layout.boyX + layout.boyW * 0.15), Math.round(layout.groundY - 3), Math.round(layout.boyW * 0.62), 6);
+        ctx.fillRect(Math.round(layout.girlX + layout.girlW * 0.2), Math.round(layout.groundY - 3), Math.round(layout.girlW * 0.6), 6);
+
+        // Select Boy Sprite Frame
+        let boySprite = SPRITES.boyAim0;
+        if (gameState === STATE.CHARGING) {
+          boySprite = SPRITES.boyAim1;
+        } else if (gameState === STATE.FLYING || gameState === STATE.HEARTSTRUCK || gameState === STATE.CHOICE || gameState === STATE.LOVE) {
+          boySprite = SPRITES.boyShot;
+        }
+
+        ctx.drawImage(
+          boySprite,
+          Math.round(layout.boyX),
+          Math.round(layout.boyY + bob),
+          Math.round(layout.boyW),
+          Math.round(layout.boyH)
+        );
+
+        // Select Girl Sprite Frame & Heartstruck Bounce
+        const isHeartstruck =
+          gameState === STATE.HEARTSTRUCK ||
+          gameState === STATE.CHOICE ||
+          gameState === STATE.LOVE;
+
+        const girlSprite = isHeartstruck ? SPRITES.girlLove : SPRITES.girlIdle;
+        const girlJump =
+          gameState === STATE.HEARTSTRUCK
+            ? -Math.abs(Math.sin(stateTimer * 7.5)) * 14
+            : -bob;
+
+        ctx.drawImage(
+          girlSprite,
+          Math.round(layout.girlX),
+          Math.round(layout.girlY + girlJump),
+          Math.round(layout.girlW),
+          Math.round(layout.girlH)
+        );
+
+        // Giant Throbbing Pixel Heart Beside Girl ("心脏直跳")
+        if (isHeartstruck) {
+          const pulse = 1 + Math.pow(Math.sin(time * 6.5), 2) * 0.28;
+          const heartSize = 26 * pulse;
+          const hx = layout.girlX + layout.girlW * 0.5;
+          const hy = layout.girlY - 22 + girlJump;
+
+          // Heartbeat ripple ring
+          const ringProgress = (time * 1.6) % 1;
+          ctx.strokeStyle = `rgba(255, 78, 122, ${(1 - ringProgress) * 0.7})`;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(
+            Math.round(hx - 14 - ringProgress * 16),
+            Math.round(hy - 12 - ringProgress * 14),
+            Math.round(28 + ringProgress * 32),
+            Math.round(24 + ringProgress * 28)
+          );
+
+          drawPixelHeartShape(ctx, hx, hy, heartSize, "#ff2e55");
+          drawPixelHeartShape(ctx, hx - 3, hy - 3, heartSize * 0.35, "#ffb3c6");
+        }
+
+        // Flying Pink Heart Arrow
+        if (arrow) {
+          arrow.progress += dt / arrow.duration;
+          const t = Math.min(1, arrow.progress);
+          const arcY = -Math.sin(t * Math.PI) * 38;
+          arrow.x = arrow.startX + (arrow.targetX - arrow.startX) * t;
+          arrow.y = arrow.startY + (arrow.targetY - arrow.startY) * t + arcY;
+
+          // Trail mini hearts
+          if (Math.random() < 0.65) {
+            particles.push({
+              x: arrow.x - 8,
+              y: arrow.y + (Math.random() - 0.5) * 8,
+              vx: -20,
+              vy: -15,
+              size: 8,
+              life: 0.7,
+              decay: 1.5,
+              color: "#ff9ebb",
+              isHeart: true
+            });
+          }
+
+          // Draw Wooden Shaft + Pink Heart Head
+          const ax = Math.round(arrow.x);
+          const ay = Math.round(arrow.y);
+          ctx.fillStyle = "#4a2511";
+          ctx.fillRect(ax - 24, ay - 2, 24, 5);
+          ctx.fillStyle = "#e8c396";
+          ctx.fillRect(ax - 23, ay - 1, 22, 3);
+          drawPixelHeartShape(ctx, ax + 5, ay, 18, "#ff4785");
+          drawPixelHeartShape(ctx, ax + 3, ay - 2, 7, "#ffd1e1");
+
+          if (t >= 1) {
+            onArrowHitGirl();
+          }
+        }
+
+        // Update & Render Burst Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 120 * dt; // gentle gravity
+          p.life -= p.decay * dt;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          if (p.isHeart) {
+            drawPixelHeartShape(ctx, p.x, p.y, p.size, p.color);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.round(p.size * 0.6), Math.round(p.size * 0.6));
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Celebratory Floating Hearts during "我也爱你呀 霄宝"
+        if (gameState === STATE.LOVE) {
+          for (const h of celebrationHearts) {
+            h.y += h.vy * dt;
+            h.sway += dt * 3;
+            if (h.y < -30) {
+              h.y = height + 20;
+              h.x = Math.random() * width;
+            }
+            const hx = h.x + Math.sin(h.sway) * 14;
+            drawPixelHeartShape(ctx, hx, h.y, h.size, h.color);
+          }
+        }
+      }
+
+      let lastTimestamp = performance.now();
+      function gameLoop(now) {
+        const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+        lastTimestamp = now;
+        time += dt;
+        stateTimer += dt;
+
+        // Auto-transition from Heartstruck animation to "爱上我了吗" dialog
+        if (gameState === STATE.HEARTSTRUCK && stateTimer >= 1.75) {
+          openChoiceDialog();
+        }
+
+        ctx.save();
+        if (shakeTimer > 0) {
+          shakeTimer -= dt;
+          const mag = shakeTimer * 18;
+          ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+        }
+
+        renderBackground(dt);
+        renderCharactersAndEffects(dt);
+        ctx.restore();
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      requestAnimationFrame(gameLoop);
+    })();
   </script>
 </body>
 </html>
